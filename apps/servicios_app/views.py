@@ -6,7 +6,7 @@ from django.views.generic import CreateView, UpdateView, DetailView
 
 from apps.asistencias_app.services import cerrar_vencidas
 from apps.empleados_app.models import Empleado
-from apps.formatos import fecha_hora
+from apps.formatos import Estado, fecha_hora
 from apps.mixins import AdminMixin, GuardarMixin, TablaAdminMixin
 
 from .forms import ServicioForm, RegistrarServicioForm, EditarRealizadoForm
@@ -25,7 +25,7 @@ class ServicioListView(TablaAdminMixin):
         ("-precio", "Precio (mayor a menor)", ("-precio",)),
     )
     
-    def valores(self, o): return (o.nombre_servicio, o.descripcion, f"$ {o.precio}","Habilitado" if o.activo else "Inhabilitado")
+    def valores(self, o): return (o.nombre_servicio, o.descripcion, f"$ {o.precio}",Estado(o.activo, "Habilitado", "Inhabilitado"))
     def editar_url(self, o): return reverse_lazy("operaciones:servicio_editar", args=[o.pk])
     def eliminar_url(self, o): return reverse_lazy("operaciones:servicio_eliminar", args=[o.pk])
 
@@ -70,7 +70,7 @@ class RealizadoListView(TablaAdminMixin):
             o.servicio.nombre_servicio,
             str(o.empleado),
             f"$ {o.monto_servicio}",
-            "Activo" if o.activo else "Inhabilitado",
+            Estado(o.activo, "Activo", "Inhabilitado"),
         )
 
     def editar_url(self, o): return reverse_lazy("operaciones:realizado_editar", args=[o.pk])

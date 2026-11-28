@@ -12,7 +12,7 @@
   {% endif %}
 </div>
 
-<form method="get" class="panel">
+<form method="get" class="panel caja">
   {% if not solo_lectura %}
   <div class="campo">
     <label for="empleado">Empleado</label>
@@ -40,7 +40,7 @@
 
 {% if empleado %}
 {% for registro in registros %}
-<section class="panel liquidacion">
+<section class="panel caja liquidacion">
   <div class="encabezado">
     <h2>{{ registro.periodo }}{% if registro.es_mes_actual %} · En curso{% endif %}</h2>
   </div>
@@ -66,6 +66,6 @@
 </section>
 {% endfor %}
 {% else %}
-<div class="vacio"><h2>Elegí un empleado</h2><p>Vas a ver sus registros mes a mes, empezando por el mes en curso.</p></div>
+<p class="liquidaciones-ayuda">Vas a ver sus registros mes a mes, empezando por el mes en curso.</p>
 {% endif %}
 {% endblock %}

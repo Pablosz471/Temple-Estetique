@@ -8,7 +8,7 @@ from django.views.decorators.http import require_POST
 from django.views.generic import ListView, UpdateView, DetailView
 
 from apps.empleados_app.models import Empleado
-from apps.formatos import fecha_hora
+from apps.formatos import Estado, fecha_hora
 from apps.listados import ListadoMixin
 from apps.mixins import AdminMixin, EmpleadoSoloLecturaMixin, TablaAdminMixin
 
@@ -76,7 +76,7 @@ class AsistenciaListView(TablaAdminMixin):
         return (
             str(o.empleado),
             *_datos_de_jornada(o),
-            "Activa" if o.activo else "Inhabilitada",
+            Estado(o.activo, "Activa", "Inhabilitada"),
         )
 
     def editar_url(self, o):
@@ -146,7 +146,7 @@ class MisAsistenciasListView(EmpleadoSoloLecturaMixin, ListadoMixin, ListView):
         )
         ctx["filas"] = [
             {
-                "valores": (*_datos_de_jornada(o), "Activa" if o.activo else "Inhabilitada"),
+                "valores": (*_datos_de_jornada(o), Estado(o.activo, "Activa", "Inhabilitada")),
                 "inhabilitada": not o.activo,
             }
             for o in ctx["object_list"]

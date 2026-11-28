@@ -6,6 +6,7 @@ from django.views.generic import CreateView, UpdateView, DetailView, FormView
 from django.shortcuts import get_object_or_404, redirect
 from apps.auditoria_app.models import RegistroCambio
 from apps.auditoria_app.contexto import quien
+from apps.formatos import Estado
 from apps.mixins import AdminMixin, GuardarMixin, TablaAdminMixin
 from .forms import EmpleadoCrearForm, EmpleadoEditarForm, RestablecerPasswordForm
 from .models import Empleado, Rol
@@ -58,7 +59,7 @@ class EmpleadoListView(TablaAdminMixin):
         return super().get_queryset().select_related("rol", "usuario")
 
     def valores(self, obj):
-        return (str(obj), obj.usuario.username, obj.dni, obj.rol.nombre_rol, "Activo" if obj.activo else "Inactivo")
+        return (str(obj), obj.usuario.username, obj.dni, obj.rol.nombre_rol, Estado(obj.activo, "Activo", "Inactivo"))
 
 
     def editar_url(self, obj): return self._url_permitida("empleados:empleado_editar", obj)

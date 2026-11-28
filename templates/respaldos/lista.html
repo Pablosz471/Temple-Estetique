@@ -15,7 +15,7 @@
 <div class="aviso" role="status">Hace {{ dias_sin_descargar }} días o más que no se descarga una copia. Descargá el último backup y guardalo fuera de esta computadora.</div>
 {% endif %}
 
-<section class="panel">
+<section class="panel caja">
     <h2>Último backup disponible</h2>
     {% if ultima %}
     <p><strong>{{ ultima.momento|date:'d/m/Y H:i' }}</strong> · {{ ultima.tamanio|filesizeformat }}</p>

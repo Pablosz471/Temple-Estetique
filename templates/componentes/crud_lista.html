@@ -21,7 +21,9 @@
     <tbody>
 {% for fila in filas %}<tr{% if fila.inhabilitada %} class="inhabilitado"{% endif %}>
       {% for valor in fila.valores %}<td>
-        {% if valor|length > 50 %}
+        {% if valor.habilitado is True or valor.habilitado is False %}
+        {% include 'componentes/estado.html' with activo=valor.habilitado texto=valor %}
+        {% elif valor|length > 50 %}
         <details class="texto-largo">
 
           <summary>
@@ -34,7 +36,10 @@
         </details>
         {% else %}{{ valor|default:"—" }}{% endif %}
       </td>{% endfor %}
-      {% if not solo_lectura %}<td class="acciones-tabla">{% if fila.editar_url %}<a href="{{ fila.editar_url }}">Editar</a><a class="enlace-peligro" href="{{ fila.eliminar_url }}">{{ fila.baja_texto|default:"Eliminar" }}</a>{% else %}Solo superusuario{% endif %}</td>{% endif %}
+      {% if not solo_lectura %}<td class="acciones-tabla">{% if fila.editar_url %}
+        <a class="boton-icono" href="{{ fila.editar_url }}" title="Editar">{% include 'componentes/iconos/editar.svg' %}<span class="solo-lector">Editar</span></a>
+        <a class="boton-icono {% if fila.inhabilitada %}boton-icono-alta{% else %}boton-icono-baja{% endif %}" href="{{ fila.eliminar_url }}" title="{{ fila.baja_texto }}">{% if fila.inhabilitada %}{% include 'componentes/iconos/habilitar.svg' %}{% else %}{% include 'componentes/iconos/inhabilitar.svg' %}{% endif %}<span class="solo-lector">{{ fila.baja_texto }}</span></a>
+      {% else %}Solo superusuario{% endif %}</td>{% endif %}
     </tr>{% endfor %}
     </tbody>
 

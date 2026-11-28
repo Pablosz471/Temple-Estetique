@@ -1,10 +1,11 @@
 /* Barra de búsqueda y filtros de las listas. */
 .controles {
   margin:24px 0;
-  padding:14px 16px;
-  background:var(--papel);
-  border:1px solid var(--borde);
+  padding:16px 18px;
+  background:var(--tarjeta);
   border-radius:var(--radio);
+  border:1px solid var(--marca);
+  box-shadow:var(--sombra);
 }
 .controles-barra {
   display:flex;

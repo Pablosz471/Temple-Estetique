@@ -158,7 +158,7 @@ class InicioTests(PruebaBase):
         self.assertContains(respuesta, "PROPIO")
         self.assertNotContains(respuesta, "AJENO")
         self.assertContains(respuesta, "ANULADO")
-        self.assertContains(respuesta, "<td>Inhabilitado</td>")
+        self.assertContains(respuesta, 'estado-inactivo">Inhabilitado</span>')
         self.assertNotContains(respuesta, "NOTA")
         otro = reverse("liquidaciones:mis_servicios_del_mes", args=[ajeno.pk])
         self.assertEqual(self.client.get(otro).status_code, 404)
@@ -188,6 +188,12 @@ class InicioTests(PruebaBase):
             respuesta = self.client.get(reverse(nombre, args=[registro.pk]))
             self.assertContains(respuesta, "Comisión (40%)</th>")
             self.assertContains(respuesta, "<td>$ 400,00</td>")
+
+    def test_los_estados_se_muestran_como_etiquetas(self):
+        self.client.force_login(self.crear_empleado("jefa", "20111222", admin=True).usuario)
+        respuesta = self.client.get(reverse("operaciones:realizados"))
+        self.assertContains(respuesta, 'estado-activo">Activo</span>')
+        self.assertContains(respuesta, 'estado-inactivo">Inhabilitado</span>')
 
     def test_la_lista_de_servicios_tiene_una_columna_por_dato(self):
         self.client.force_login(self.crear_empleado("jefa", "20111222", admin=True).usuario)

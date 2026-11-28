@@ -31,9 +31,6 @@ button:hover,.boton:hover {
   background:var(--error);
   color:var(--boton-texto);
 }
-.enlace-peligro {
-  color:var(--error);
-}
 button:disabled {
   opacity:.6;
   cursor:not-allowed;

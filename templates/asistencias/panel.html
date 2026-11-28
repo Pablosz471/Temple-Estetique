@@ -1,7 +1,7 @@
 {% extends 'componentes/crud_lista.html' %}
 
 {% block antes_de_tabla %}
-<form method="post" action="{% url 'asistencias:marcar' %}" class="panel">{% csrf_token %}
+<form method="post" action="{% url 'asistencias:marcar' %}" class="panel caja">{% csrf_token %}
     <div class="campo">
         <label for="id_empleado">Empleado</label>
         <select name="empleado" id="id_empleado" required>

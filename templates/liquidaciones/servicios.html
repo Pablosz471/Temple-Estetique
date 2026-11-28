@@ -28,7 +28,7 @@
       <td>$ {{ realizado.monto_servicio }}</td>
       <td>{% if realizado.activo %}$ {{ realizado.comision }}{% else %}—{% endif %}</td>
       {% if solo_lectura %}
-      <td>{% if realizado.activo %}Activo{% else %}Inhabilitado{% endif %}</td>
+      <td>{% if realizado.activo %}{% include 'componentes/estado.html' with activo=True texto='Activo' %}{% else %}{% include 'componentes/estado.html' with activo=False texto='Inhabilitado' %}{% endif %}</td>
       {% else %}
       <td>
         {% if realizado.observacion|length > 50 %}
