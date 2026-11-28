@@ -104,6 +104,27 @@ class AsistenciasTests(PruebaBase):
         self.assertEqual((salida.day, salida.hour, salida.minute), (10, 23, 59))
         self.assertEqual(asistencia.comision_diaria, Decimal("400.00"))
 
+    def test_resumen_del_dia_junto_al_titulo(self):
+        bea = self.crear_empleado("bea", "31111222")
+        eva = self.crear_empleado("eva", "32111222")
+        registrar_ingreso(self.ana)
+        registrar_ingreso(bea)
+        registrar_salida(bea)
+        # Ni las inhabilitadas ni las de otros días cuentan.
+        registrar_ingreso(eva)
+        registrar_salida(eva)
+        RegistroAsistencia.objects.filter(empleado=eva).update(activo=False)
+        ayer = timezone.now() - timedelta(days=1)
+        RegistroAsistencia.objects.create(
+            empleado=eva, fecha_hora_ingreso=ayer, fecha_hora_salida=ayer
+        )
+
+        respuesta = self.client.get(reverse("asistencias:lista"), {"empleado": eva.pk})
+
+        self.assertEqual(respuesta.context["asistencias_hoy"], 2)
+        self.assertEqual(respuesta.context["asistencias_en_curso"], 1)
+        self.assertContains(respuesta, "Asistencias en curso")
+
     def test_la_lista_muestra_acciones_y_estado(self):
         registrar_ingreso(self.ana)
         respuesta = self.client.get(reverse("asistencias:lista"))

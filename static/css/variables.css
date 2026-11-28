@@ -7,6 +7,8 @@
   --marca:#B88A3B;
   --marca-oscura:#85581C;
   --boton:#D8B77A;
+  /* Mezcla clara de --boton, para fondos dentro de las tarjetas. */
+  --interior:#E8D1AF;
   --boton-texto:#FBF1F0;
   --tarjeta:#FBF1F0;
   --error:#D94A3D;

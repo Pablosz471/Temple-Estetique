@@ -1,6 +1,8 @@
+from datetime import timedelta
 from decimal import Decimal
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from apps.asistencias_app.services import reabrir_asistencia, registrar_ingreso, registrar_salida
 from apps.empleados_app.models import Empleado, Rol
 from cuentas.models import Usuario
@@ -81,6 +83,47 @@ class RegistrarServicioTests(TestCase):
         self.client.post(url)
         realizado.refresh_from_db()
         self.assertFalse(realizado.activo)
+
+    def test_resumen_de_servicios_realizados(self):
+        otro = Servicio.objects.create(
+            nombre_servicio="Manicura", descripcion="Prueba", precio=Decimal("100")
+        )
+        ahora = timezone.now()
+        for servicio, monto, dias, activo in (
+            (self.facial, "1000", 0, True),
+            (otro, "500", 29, True),
+            (self.facial, "300", 45, True),
+            (self.facial, "900", 0, False),
+        ):
+            ServicioRealizado.objects.create(
+                empleado=self.empleado, servicio=servicio, activo=activo,
+                fecha_hora=ahora - timedelta(days=dias), monto_servicio=Decimal(monto),
+            )
+        self.client.force_login(self.admin)
+        url = reverse("operaciones:realizados")
+
+        def resumen(**parametros):
+            datos = self.client.get(url, parametros).context["resumen"]
+            return datos["cantidad"], datos["total"], datos["comisiones"]
+
+        # Sin filtros: últimos 30 días. Ordenar no cuenta como filtrar.
+        self.assertEqual(resumen(), (2, Decimal("1500"), Decimal("600")))
+        self.assertEqual(resumen(orden="fecha"), (2, Decimal("1500"), Decimal("600")))
+        # Con filtros: todo lo que coincide, sin límite de días ni inhabilitados.
+        self.assertEqual(resumen(servicio=self.facial.pk), (2, Decimal("1300"), Decimal("520")))
+        self.assertEqual(resumen(q="manicura"), (1, Decimal("500"), Decimal("200")))
+        viejo = timezone.localtime(ahora - timedelta(days=45)).date().isoformat()
+        self.assertEqual(resumen(desde=viejo, hasta=viejo), (1, Decimal("300"), Decimal("120")))
+        self.assertEqual(resumen(estado="inhabilitado"), (0, 0, 0))
+
+    def test_el_filtro_solo_ofrece_servicios_habilitados(self):
+        Servicio.objects.create(
+            nombre_servicio="Retirado", descripcion="Prueba", precio=Decimal("100"), activo=False
+        )
+        self.client.force_login(self.admin)
+        respuesta = self.client.get(reverse("operaciones:realizados"))
+        filtro = next(f for f in respuesta.context["filtros_ui"] if f["param"] == "servicio")
+        self.assertEqual([o["etiqueta"] for o in filtro["opciones"]], ["Limpieza facial"])
 
     def opciones(self):
         return list(RegistrarServicioForm().fields["empleado"].queryset)

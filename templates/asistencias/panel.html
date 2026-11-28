@@ -1,5 +1,20 @@
 {% extends 'componentes/crud_lista.html' %}
 
+{% block junto_al_titulo %}
+<dl class="indicadores">
+    <div class="indicador">
+        <dt>Asistencias de hoy</dt>
+        <dd class="indicador-icono indicador-icono-total" aria-hidden="true">{% include 'componentes/iconos/usuario_presente.svg' %}</dd>
+        <dd class="indicador-numero">{{ asistencias_hoy }}</dd>
+    </div>
+    <div class="indicador">
+        <dt>Asistencias en curso</dt>
+        <dd class="indicador-icono indicador-icono-curso" aria-hidden="true">{% include 'componentes/iconos/usuario_en_curso.svg' %}</dd>
+        <dd class="indicador-numero">{{ asistencias_en_curso }}</dd>
+    </div>
+</dl>
+{% endblock %}
+
 {% block antes_de_tabla %}
 <form method="post" action="{% url 'asistencias:marcar' %}" class="panel caja">{% csrf_token %}
     <div class="campo">

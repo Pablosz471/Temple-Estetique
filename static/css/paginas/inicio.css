@@ -32,9 +32,9 @@ a.tarjeta:hover {
   place-items:center;
   width:48px;
   height:48px;
-  background:var(--papel);
+  background:var(--interior);
   border-radius:14px;
-  color:var(--marca);
+  color:var(--texto);
 }
 .tarjeta-fecha {
   font-size:12px;
@@ -162,9 +162,9 @@ a.tarjeta:hover {
   flex-shrink:0;
   width:42px;
   height:42px;
-  background:var(--papel);
+  background:var(--interior);
   border-radius:12px;
-  color:var(--marca);
+  color:var(--texto);
 }
 .recientes-icono svg {
   width:20px;
@@ -197,12 +197,13 @@ a.tarjeta:hover {
 }
 .liquidacion-datos>div {
   padding:16px 18px;
-  background:var(--papel);
+  background:var(--interior);
   border-radius:12px;
 }
 .liquidacion-datos dt {
   font-size:13px;
-  color:var(--suave);
+  font-weight:650;
+  color:var(--texto);
 }
 .liquidacion-datos dd {
   margin:4px 0 0;

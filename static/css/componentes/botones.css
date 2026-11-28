@@ -35,3 +35,16 @@ button:disabled {
   opacity:.6;
   cursor:not-allowed;
 }
+/* Acción principal de una lista. */
+.boton.boton-destacado {
+  gap:8px;
+  background:var(--texto);
+  box-shadow:var(--sombra);
+}
+.boton.boton-destacado:hover {
+  background:var(--marca-oscura);
+}
+.boton-destacado svg {
+  width:19px;
+  height:19px;
+}

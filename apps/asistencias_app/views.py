@@ -70,6 +70,12 @@ class AsistenciaListView(TablaAdminMixin):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx["empleados"] = self._empleados_con_estado()
+        # Resumen del día: no depende de los filtros de la tabla.
+        de_hoy = RegistroAsistencia.objects.filter(
+            activo=True, fecha_hora_ingreso__date=timezone.localdate()
+        )
+        ctx["asistencias_hoy"] = de_hoy.count()
+        ctx["asistencias_en_curso"] = de_hoy.filter(fecha_hora_salida__isnull=True).count()
         return ctx
 
     def valores(self, o):

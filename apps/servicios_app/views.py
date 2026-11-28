@@ -1,9 +1,15 @@
+from datetime import timedelta
+from decimal import Decimal
+
 from django.contrib import messages
 from django.core.exceptions import ValidationError
+from django.db.models import Count, Sum
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.views.generic import CreateView, UpdateView, DetailView
 
+from apps.asistencias_app.models import RegistroAsistencia
 from apps.asistencias_app.services import cerrar_vencidas
 from apps.empleados_app.models import Empleado
 from apps.formatos import Estado, fecha_hora
@@ -32,6 +38,8 @@ class ServicioListView(TablaAdminMixin):
 
 class RealizadoListView(TablaAdminMixin):
     model = ServicioRealizado
+    template_name = "servicios/realizados.html"
+    dias_del_resumen = 30
     titulo = "Servicios realizados"
     descripcion = "Consultá los servicios realizados."
     columnas = ("Fecha y hora", "Servicio", "Empleado", "Monto", "Estado")
@@ -52,7 +60,9 @@ class RealizadoListView(TablaAdminMixin):
         },
         {
             "param": "servicio", "etiqueta": "Servicio", "campo": "servicio",
-            "opciones": lambda: [(str(s.pk), s.nombre_servicio, s.pk) for s in Servicio.objects.all()],
+            "opciones": lambda: [
+                (str(s.pk), s.nombre_servicio, s.pk) for s in Servicio.objects.filter(activo=True)
+            ],
         },
         {
             "param": "estado", "etiqueta": "Estado", "campo": "activo",
@@ -63,6 +73,33 @@ class RealizadoListView(TablaAdminMixin):
 
     def get_queryset(self):
         return super().get_queryset().select_related("servicio", "empleado")
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        filtrado = bool(self.request.GET.get("q", "").strip() or ctx["filtros_activos"])
+        ctx["resumen"] = self._resumen(filtrado)
+        return ctx
+
+    def _resumen(self, filtrado):
+        """Totales de todo lo filtrado (no solo la página) o, sin filtros, de los últimos días."""
+        servicios = self.object_list
+        if not filtrado:
+            hoy = timezone.localdate()
+            servicios = servicios.filter(
+                fecha_hora__date__gte=hoy - timedelta(days=self.dias_del_resumen - 1),
+                fecha_hora__date__lte=hoy,
+            )
+        datos = servicios.filter(activo=True).aggregate(
+            cantidad=Count("pk"), total=Sum("monto_servicio")
+        )
+        total = datos["total"] or Decimal("0")
+        return {
+            "filtrado": filtrado,
+            "dias": self.dias_del_resumen,
+            "cantidad": datos["cantidad"],
+            "total": total,
+            "comisiones": RegistroAsistencia.comision_de(total),
+        }
 
     def valores(self, o):
         return (

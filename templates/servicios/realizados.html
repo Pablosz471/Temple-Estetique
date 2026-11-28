@@ -1,0 +1,22 @@
+{% extends 'componentes/crud_lista.html' %}
+
+{% block antes_de_tabla %}
+<p class="indicadores-periodo">{% if resumen.filtrado %}Resumen según la búsqueda y los filtros aplicados{% else %}Resumen de los últimos {{ resumen.dias }} días{% endif %} · solo servicios habilitados</p>
+<dl class="indicadores indicadores-tres">
+    <div class="indicador">
+        <dt>Servicios realizados</dt>
+        <dd class="indicador-icono indicador-icono-curso" aria-hidden="true">{% include 'componentes/iconos/destellos.svg' %}</dd>
+        <dd class="indicador-numero">{{ resumen.cantidad }}</dd>
+    </div>
+    <div class="indicador">
+        <dt>Monto total</dt>
+        <dd class="indicador-icono indicador-icono-total" aria-hidden="true">{% include 'componentes/iconos/dinero.svg' %}</dd>
+        <dd class="indicador-numero">$ {{ resumen.total|floatformat:'2g' }}</dd>
+    </div>
+    <div class="indicador">
+        <dt>Comisiones ({{ porcentaje_comision }}%)</dt>
+        <dd class="indicador-icono indicador-icono-curso" aria-hidden="true">{% include 'componentes/iconos/porcentaje.svg' %}</dd>
+        <dd class="indicador-numero">$ {{ resumen.comisiones|floatformat:'2g' }}</dd>
+    </div>
+</dl>
+{% endblock %}
