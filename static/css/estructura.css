@@ -1,12 +1,23 @@
 /* Cabecera, menú, contenido principal y pie de página. */
 .cabecera {
-  background:var(--fondo);
-  padding:22px max(24px,calc((100vw - 1120px)/2));
+  background:linear-gradient(var(--papel),#F2E3C899);
+  /* Alineada con el menú y el contenido. */
+  padding:18px max(24px,calc((100% - 1072px)/2));
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:24px;
   border-bottom:1px solid var(--borde);
+}
+.cabecera .secundario {
+  background:transparent;
+  color:var(--texto);
+  border-color:var(--marca);
+}
+.cabecera .secundario:hover {
+  background:var(--texto);
+  color:var(--boton-texto);
+  border-color:var(--texto);
 }
 .marca {
   display:flex;
@@ -20,10 +31,14 @@
   overflow-wrap:anywhere;
 }
 .logo-cabecera {
-  width:56px;
-  height:56px;
+  width:62px;
+  height:62px;
+  padding:3px;
   object-fit:contain;
   flex-shrink:0;
+  background:var(--tarjeta);
+  border-radius:50%;
+  box-shadow:0 4px 14px #6D512A26;
 }
 .marca small,.sesion small {
   display:block;
@@ -41,49 +56,75 @@
   font-size:14px;
 }
 .navegacion {
-  max-width:1120px;
-  margin:auto;
+  /* Mismo ancho que el contenido de la página. */
+  width:calc(100% - 48px);
+  max-width:1072px;
+  margin:20px auto 0;
   display:flex;
   flex-wrap:wrap;
-  gap:24px;
-  padding:0 24px;
-  border-bottom:1px solid var(--borde);
+  gap:4px;
+  padding:8px;
+  background:var(--tarjeta);
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+  box-shadow:0 8px 24px #6D512A1F;
 }
 .navegacion a {
-  padding:15px 0;
+  padding:9px 14px;
+  border-radius:10px;
+  color:var(--texto);
   text-decoration:none;
   font-size:14px;
   font-weight:650;
-  border-bottom:3px solid transparent;
+  transition:background-color .15s;
+}
+.navegacion a:hover {
+  background:var(--papel);
 }
 .navegacion a[aria-current] {
-  border-bottom-color:var(--marca);
+  background:var(--texto);
+  color:var(--boton-texto);
+}
+/* El pie queda al fondo de la ventana aunque la página sea corta. */
+body {
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
 }
 main {
+  flex:1 0 auto;
+  width:100%;
   max-width:1120px;
   margin:0 auto;
-  padding:44px 24px 72px;
-  min-height:72vh;
+  padding:36px 24px 72px;
 }
 .navegacion .a-la-derecha,.acciones .a-la-derecha {
   margin-left:auto;
 }
 footer {
-  border-top:1px solid var(--borde);
-  max-width:1120px;
-  margin:auto;
-  padding:24px;
-  font-size:12px;
-  color:var(--suave);
+  padding:30px max(24px,calc((100% - 1072px)/2));
   display:flex;
   justify-content:space-between;
+  align-items:center;
   gap:16px;
+  background:var(--texto);
+  border-top:3px solid var(--marca);
+  color:var(--boton-texto);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:15px;
+}
+footer span {
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:12px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--papel);
 }
 
 /* Pantallas angostas */
 @media(max-width:760px) {
   .cabecera {
-    padding:18px 20px;
+    padding:16px 20px;
     align-items:flex-start;
     flex-wrap:wrap;
   }
@@ -92,10 +133,12 @@ footer {
     justify-content:space-between;
   }
   .navegacion {
-    gap:18px;
-    padding:0 20px;
+    width:calc(100% - 40px);
+    margin-top:14px;
+    padding:6px;
   }
   .navegacion a {
+    padding:7px 10px;
     font-size:13px;
   }
   main {
@@ -103,5 +146,8 @@ footer {
   }
   footer {
     flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+    padding:24px 20px;
   }
 }

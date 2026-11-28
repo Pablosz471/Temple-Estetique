@@ -32,9 +32,25 @@
   height:180px;
   object-fit:contain;
 }
+.tarjeta-acceso {
+  padding:34px;
+  background:var(--tarjeta);
+  border-radius:20px;
+  box-shadow:0 8px 24px #6D512A14;
+}
+.tarjeta-acceso h2 {
+  margin-bottom:6px;
+}
+.tarjeta-acceso>.ayuda {
+  margin:16px 0 0;
+  text-align:center;
+}
 
 /* Pantallas angostas */
 @media(max-width:760px) {
+  .tarjeta-acceso {
+    padding:22px;
+  }
   .acceso {
     grid-template-columns:1fr;
     gap:28px;
