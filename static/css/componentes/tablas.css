@@ -142,15 +142,40 @@ tr.inhabilitado td {
   background:#ffa08323;
   color:#6B3F2E;
 }
+/* Historial: tono suave y franja lateral según la acción (colores de la paleta). */
 tr.accion-creacion td {
-  background:#dce0b47b;
+  background:#10B98117;
+}
+tr.accion-creacion td:first-child {
+  box-shadow:inset 4px 0 0 var(--exito);
 }
 tr.accion-modificacion td {
-  background:#fbe6a963;
+  background:#B88A3B24;
 }
-tr.accion-inhabilitacion td {
-  background:#ffa08323;
+tr.accion-modificacion td:first-child {
+  box-shadow:inset 4px 0 0 var(--marca);
 }
-tr.accion-ingreso td,tr.accion-ingreso_fallido td {
-  background:#83f6fe20;
+tr.accion-inhabilitacion td,
+tr.accion-eliminacion td,
+tr.accion-ingreso_fallido td {
+  background:#D94A3D17;
+}
+tr.accion-inhabilitacion td:first-child,
+tr.accion-eliminacion td:first-child,
+tr.accion-ingreso_fallido td:first-child {
+  box-shadow:inset 4px 0 0 var(--error);
+}
+tr.accion-ingreso td {
+  background:#7C686014;
+}
+tr.accion-ingreso td:first-child {
+  box-shadow:inset 4px 0 0 var(--suave);
+}
+tr.accion-backup_creado td,
+tr.accion-backup_descargado td {
+  background:#D8B77A38;
+}
+tr.accion-backup_creado td:first-child,
+tr.accion-backup_descargado td:first-child {
+  box-shadow:inset 4px 0 0 var(--boton);
 }
