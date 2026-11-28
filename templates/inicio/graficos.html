@@ -1,0 +1,23 @@
+<div class="graficos">
+    <section class="grafico grafico-ancho" aria-labelledby="titulo-ingresos">
+        <h2 id="titulo-ingresos">Ingresos por mes</h2>
+        <p class="grafico-subtitulo">Total generado en los últimos 6 meses</p>
+        {% if hay_ingresos %}
+        {% include 'componentes/columnas.html' with filas=ingresos_por_mes importe=True %}
+        {% else %}
+        <p class="grafico-vacio">Todavía no hay ingresos en estos meses.</p>
+        {% endif %}
+    </section>
+
+    <section class="grafico" aria-labelledby="titulo-mas-realizados">
+        <h2 id="titulo-mas-realizados">Servicios más realizados</h2>
+        <p class="grafico-subtitulo">Los 5 principales de los últimos 30 días</p>
+        {% include 'componentes/barras.html' with filas=servicios_mas_realizados vacio='No hay servicios realizados en los últimos 30 días.' %}
+    </section>
+
+    <section class="grafico" aria-labelledby="titulo-por-empleado">
+        <h2 id="titulo-por-empleado">Servicios por empleado</h2>
+        <p class="grafico-subtitulo">Acumulado de {{ mes_actual }}</p>
+        {% include 'componentes/barras.html' with filas=servicios_por_empleado vacio='Todavía no hay servicios realizados este mes.' %}
+    </section>
+</div>

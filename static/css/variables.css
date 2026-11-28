@@ -1,0 +1,16 @@
+/* Identidad visual de Temple Estetique, tomada del manual de marca. */
+:root {
+  --fondo:#FBEBD7;
+  --papel:#F2E3C8;
+  --texto:#6D512A;
+  --suave:#7C6860;
+  --marca:#B88A3B;
+  --marca-oscura:#85581C;
+  --boton:#D8B77A;
+  --boton-texto:#FBF1F0;
+  --tarjeta:#FBF1F0;
+  --error:#D94A3D;
+  --exito:#10B981;
+  --borde:#D7C19A;
+  --radio:16px;
+}

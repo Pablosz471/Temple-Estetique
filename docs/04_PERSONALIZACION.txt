@@ -10,7 +10,7 @@ Necesidad: Nombre de la organización
 Archivo o lugar: SITE_NAME en .env; recrear servicio web
 
 Necesidad: Colores, espaciado y tipografía
-Archivo o lugar: Variables al inicio de static/css/estilos.css
+Archivo o lugar: Variables en static/css/variables.css
 
 Necesidad: Marca y navegación compartidas
 Archivo o lugar: templates/base.html

@@ -1,0 +1,69 @@
+/* Campos, mensajes de error y acciones de los formularios. */
+.campo {
+  margin:0 0 22px;
+}
+.campo label {
+  display:block;
+  font-weight:650;
+  font-size:14px;
+  margin-bottom:7px;
+}
+.obligatorio {
+  font-size:12px;
+  font-weight:400;
+  color:var(--suave);
+}
+input:not([type=hidden]),select,textarea {
+  width:100%;
+  padding:11px 12px;
+  min-height:46px;
+  background:var(--fondo);
+  border:1px solid var(--marca);
+  border-radius:10px;
+  color:var(--texto);
+}
+textarea {
+  resize:vertical;
+}
+.ayuda,small {
+  font-size:13px;
+  color:var(--suave);
+}
+.ayuda {
+  margin-top:6px;
+}
+.ayuda ul {
+  padding-left:20px;
+}
+.error,.errorlist {
+  color:var(--error);
+  font-size:14px;
+}
+.error ul,.errorlist {
+  padding-left:20px;
+}
+.ancho {
+  width:100%;
+}
+.form-contenedor {
+  max-width:650px;
+  margin:auto;
+}
+.volver {
+  display:inline-block;
+  margin-bottom:24px;
+  font-size:14px;
+}
+.acciones {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+/* Pantallas angostas */
+@media(max-width:760px) {
+  .form-contenedor h1 {
+    font-size:30px;
+  }
+}

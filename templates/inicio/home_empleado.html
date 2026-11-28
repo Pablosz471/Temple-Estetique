@@ -15,59 +15,95 @@ Inicio
 </div>
 
 {% if empleado %}
-<div class="resumen">
-<div>
-<span>Servicio(s) realizado(s) hoy</span><strong>{{ servicios_hoy }}</strong>
+<div class="tarjetas">
+<div class="tarjeta">
+    <span class="tarjeta-cabecera">
+        <span class="tarjeta-icono">{% include 'componentes/iconos/destellos.svg' %}</span>
+        <span class="tarjeta-fecha">{% now "d M Y" %}</span>
+    </span>
+    <strong class="tarjeta-numero">{{ servicios_hoy }}</strong>
+    <span class="tarjeta-titulo">Servicio(s) realizado(s) hoy</span>
 </div>
-<div>
-<span>Total generado hoy</span><strong>$ {{ total_hoy }}</strong>
+<div class="tarjeta">
+    <span class="tarjeta-cabecera">
+        <span class="tarjeta-icono">{% include 'componentes/iconos/dinero.svg' %}</span>
+        <span class="tarjeta-fecha">{% now "d M Y" %}</span>
+    </span>
+    <strong class="tarjeta-numero">$ {{ total_hoy }}</strong>
+    <span class="tarjeta-titulo">Total generado hoy</span>
 </div>
-<div>
-<span>Tu comisión de hoy ({{ porcentaje_comision }}%)</span><strong>$ {{ comision_hoy }}</strong>
+<div class="tarjeta">
+    <span class="tarjeta-cabecera">
+        <span class="tarjeta-icono">{% include 'componentes/iconos/porcentaje.svg' %}</span>
+        <span class="tarjeta-fecha">{% now "d M Y" %}</span>
+    </span>
+    <strong class="tarjeta-numero">$ {{ comision_hoy }}</strong>
+    <span class="tarjeta-titulo">Tu comisión de hoy ({{ porcentaje_comision }}%)</span>
 </div>
 </div>
 
-<section class="bloque">
-<div class="encabezado">
-<h2>Tu asistencia de hoy</h2>
-<a href="{% url 'asistencias:mis_asistencias' %}">Ver todas →</a>
-</div>
-<div class="lista-recientes">
-{% if asistencia_hoy %}
-<div class="fila{% if not asistencia_hoy.activo %} inhabilitado{% endif %}">
-<span>
-<strong><span class="punto{% if not asistencia_hoy.abierta %} finalizado{% endif %}" aria-hidden="true"></span>{% if not asistencia_hoy.activo %}Asistencia inhabilitada{% elif asistencia_hoy.abierta %}En curso{% else %}Jornada finalizada{% endif %}</strong>
-<small>Ingreso: {{ asistencia_hoy.fecha_hora_ingreso|date:'H:i' }}{% if not asistencia_hoy.abierta %} · Salida: {{ asistencia_hoy.fecha_hora_salida|date:'H:i' }}{% endif %}</small>
-</span>
-</div>
-{% else %}
-<p>Todavía no se registró tu asistencia de hoy.</p>
-{% endif %}
-</div>
+<section class="recientes" aria-labelledby="titulo-asistencia">
+    <div class="recientes-cabecera">
+        <div>
+            <h2 id="titulo-asistencia">Tu asistencia de hoy</h2>
+            <p>{% now "d/m/Y" %}</p>
+        </div>
+        <a href="{% url 'asistencias:mis_asistencias' %}">Ver todas →</a>
+    </div>
+    {% if asistencia_hoy %}
+    <div class="recientes-fila{% if not asistencia_hoy.activo %} inhabilitado{% endif %}">
+        <span class="recientes-icono">{% include 'componentes/iconos/calendario.svg' %}</span>
+        <span class="recientes-datos">
+            <strong><span class="punto{% if not asistencia_hoy.abierta %} finalizado{% endif %}" aria-hidden="true"></span>{% if not asistencia_hoy.activo %}Asistencia inhabilitada{% elif asistencia_hoy.abierta %}En curso{% else %}Jornada finalizada{% endif %}</strong>
+            <small>Ingreso: {{ asistencia_hoy.fecha_hora_ingreso|date:'H:i' }}{% if not asistencia_hoy.abierta %} · Salida: {{ asistencia_hoy.fecha_hora_salida|date:'H:i' }}{% endif %}</small>
+        </span>
+    </div>
+    {% else %}
+    <div class="recientes-vacio">
+        <p>Todavía no se registró tu asistencia de hoy.</p>
+    </div>
+    {% endif %}
 </section>
 
-<section class="bloque">
-<div class="encabezado">
-<h2>Tus servicios recientes</h2>
-<a href="{% url 'liquidaciones:mis_liquidaciones' %}">Ver todos →</a>
-</div>
-<div class="lista-recientes">
-{% for realizado in ultimos_realizados %}
-<div class="fila{% if not realizado.activo %} inhabilitado{% endif %}">
-<span>
-<strong>{{ realizado.servicio.nombre_servicio }}</strong>
-<small>{{ realizado.fecha_hora|date:'d/m/Y H:i' }}{% if not realizado.activo %} · Inhabilitado{% endif %}</small>
-</span>
-<span>$ {{ realizado.monto_servicio }}</span>
-</div>
-{% empty %}
-<div class="vacio">
-<h2>Todavía no tenés servicios registrados</h2>
-<p>Cuando se registre un servicio tuyo, aparecerá acá.</p>
-</div>
-{% endfor %}
-</div>
+<section class="recientes" aria-labelledby="titulo-liquidacion">
+    <div class="recientes-cabecera">
+        <div>
+            <h2 id="titulo-liquidacion">Liquidación de {{ liquidacion.periodo }}</h2>
+            <p>Mes en curso</p>
+        </div>
+        <a href="{% url 'liquidaciones:mis_liquidaciones' %}">Ver mis liquidaciones →</a>
+    </div>
+    <dl class="liquidacion-datos">
+        <div><dt>Servicios realizados</dt><dd>{{ servicios_del_mes }}</dd></div>
+        <div><dt>Total generado</dt><dd>$ {{ liquidacion.total_generado }}</dd></div>
+        <div><dt>Comisión ({{ porcentaje_comision }}%)</dt><dd>$ {{ liquidacion.total_comisiones }}</dd></div>
+    </dl>
+    {% if hay_detalle_del_mes %}
+    <a class="boton secundario" href="{% url 'liquidaciones:mis_servicios_del_mes' liquidacion.pk %}">Ver servicios del mes</a>
+    {% endif %}
 </section>
+
+<div class="graficos">
+    <section class="grafico" aria-labelledby="titulo-comisiones">
+        <h2 id="titulo-comisiones">Tus comisiones diarias</h2>
+        <p class="grafico-subtitulo">Comisión ({{ porcentaje_comision }}%) de los últimos 7 días</p>
+        {% if hay_actividad %}
+        {% include 'componentes/columnas.html' with filas=comisiones_diarias importe=True %}
+        {% else %}
+        <p class="grafico-vacio">No tenés comisiones en los últimos 7 días.</p>
+        {% endif %}
+    </section>
+    <section class="grafico" aria-labelledby="titulo-cantidad">
+        <h2 id="titulo-cantidad">Tus servicios realizados</h2>
+        <p class="grafico-subtitulo">Cantidad por día en los últimos 7 días</p>
+        {% if hay_actividad %}
+        {% include 'componentes/columnas.html' with filas=servicios_diarios %}
+        {% else %}
+        <p class="grafico-vacio">No tenés servicios en los últimos 7 días.</p>
+        {% endif %}
+    </section>
+</div>
+
 {% else %}
 <div class="vacio">
 <h2>Tu cuenta no tiene una ficha de empleado</h2>

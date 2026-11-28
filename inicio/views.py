@@ -9,6 +9,8 @@ from apps.empleados_app.models import Empleado
 from apps.servicios_app.models import ServicioRealizado
 from apps.asistencias_app.models import RegistroAsistencia
 from apps.asistencias_app.services import cerrar_vencidas
+from apps.liquidaciones_app.models import RegistroMensual
+from .estadisticas import graficos, graficos_de_empleado
 
 
 @login_required
@@ -28,6 +30,7 @@ def home(request):
             "ultimos_realizados": ServicioRealizado.objects.filter(activo=True).select_related(
                 "empleado", "Registro_asistencia__empleado", "servicio"
             )[:5],
+            **graficos(hoy),
         },
     )
 
@@ -38,6 +41,8 @@ def _home_empleado(request, hoy):
     if empleado:
         realizados = ServicioRealizado.objects.filter(activo=True, empleado=empleado)
         de_hoy = realizados.filter(fecha_hora__date=hoy)
+        # Recalcula el mes en curso para mostrar los números al día.
+        liquidacion = RegistroMensual.actualizar(empleado.pk, hoy.year, hoy.month)
         total = de_hoy.aggregate(total=Sum("monto_servicio"))["total"] or Decimal("0")
         contexto.update(
             servicios_hoy=de_hoy.count(),
@@ -47,8 +52,11 @@ def _home_empleado(request, hoy):
             asistencia_hoy=empleado.asistencias.filter(fecha_hora_ingreso__date=hoy)
             .order_by("-activo", "-fecha_hora_ingreso")
             .first(),
-            ultimos_realizados=ServicioRealizado.objects.filter(empleado=empleado)
-            .select_related("servicio")[:5],
+            liquidacion=liquidacion,
+            servicios_del_mes=liquidacion.servicios().count(),
+            # El detalle incluye los inhabilitados: se ofrece aunque no sume ninguno.
+            hay_detalle_del_mes=liquidacion.servicios(incluir_inhabilitados=True).exists(),
+            **graficos_de_empleado(empleado, hoy),
         )
     return render(request, "inicio/home_empleado.html", contexto)
 

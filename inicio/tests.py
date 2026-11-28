@@ -1,4 +1,7 @@
+from datetime import date, datetime
 from django.urls import reverse
+from django.utils import timezone
+from inicio.estadisticas import graficos, graficos_de_empleado
 from apps.liquidaciones_app.models import RegistroMensual
 from apps.pruebas import CLAVE, PruebaBase
 from cuentas.models import Usuario
@@ -19,6 +22,68 @@ PANTALLAS_DE_EMPLEADO = (
     "asistencias:mis_asistencias",
     "liquidaciones:mis_liquidaciones",
 )
+
+
+class GraficosTests(PruebaBase):
+    def setUp(self):
+        self.ana = self.crear_empleado("ana", "30111222")
+        self.baja = self.crear_empleado("baja", "31111222")
+
+    def en(self, realizado, anio, mes, dia):
+        realizado.fecha_hora = timezone.make_aware(datetime(anio, mes, dia, 23, 30))
+        realizado.save()
+
+    def test_solo_cuentan_los_datos_habilitados_de_cada_periodo(self):
+        hoy = date(2026, 3, 15)
+        self.en(self.realizar(self.ana, "Corte", "1000"), 2026, 3, 1)
+        self.en(self.realizar(self.ana, "Anulado", "500", activo=False), 2026, 3, 2)
+        self.en(self.realizar(self.ana, "Viejo", "300"), 2025, 10, 31)
+        self.en(self.realizar(self.ana, "Muy viejo", "900"), 2025, 9, 30)
+        retirado = self.realizar(self.ana, "Retirado", "200")
+        self.en(retirado, 2026, 3, 3)
+        retirado.servicio.activo = False
+        retirado.servicio.save()
+        self.en(self.realizar(self.baja, "Color", "400"), 2026, 3, 4)
+        self.baja.activo = False
+        self.baja.save()
+
+        datos = graficos(hoy)
+
+        meses = datos["ingresos_por_mes"]
+        self.assertEqual([m["etiqueta"] for m in meses], ["Oct", "Nov", "Dic", "Ene", "Feb", "Mar"])
+        self.assertEqual([m["valor"] for m in meses], [300, 0, 0, 0, 0, 1600])
+        self.assertEqual([m["porcentaje"] for m in meses], [19, 0, 0, 0, 0, 100])
+        self.assertEqual(
+            [s["etiqueta"] for s in datos["servicios_mas_realizados"]], ["Color", "Corte"]
+        )
+        self.assertEqual(
+            [(e["etiqueta"], e["valor"]) for e in datos["servicios_por_empleado"]],
+            [("ana Prueba", 2)],
+        )
+
+    def test_graficos_diarios_del_empleado(self):
+        self.en(self.realizar(self.ana, "Corte", "1000"), 2026, 3, 15)
+        self.en(self.realizar(self.ana, "Color", "500"), 2026, 3, 15)
+        self.en(self.realizar(self.ana, "Peinado", "200"), 2026, 3, 9)
+        self.en(self.realizar(self.ana, "Anulado", "900", activo=False), 2026, 3, 10)
+        self.en(self.realizar(self.ana, "Viejo", "900"), 2026, 3, 8)
+        self.en(self.realizar(self.baja, "Ajeno", "900"), 2026, 3, 15)
+
+        datos = graficos_de_empleado(self.ana, date(2026, 3, 15))
+
+        self.assertEqual(datos["servicios_diarios"][0]["etiqueta"], "09/03")
+        self.assertEqual([d["valor"] for d in datos["servicios_diarios"]], [1, 0, 0, 0, 0, 0, 2])
+        self.assertEqual([d["valor"] for d in datos["comisiones_diarias"]], [80, 0, 0, 0, 0, 0, 600])
+
+    def test_el_inicio_muestra_los_graficos_solo_al_administrador(self):
+        jefa = self.crear_empleado("jefa", "20111222", admin=True)
+        self.client.force_login(jefa.usuario)
+        url = reverse("inicio:home")
+        self.assertContains(self.client.get(url), "Todavía no hay ingresos")
+        self.realizar(self.ana, "Corte", "128400")
+        self.assertContains(self.client.get(url), "$ 128.400</strong>")
+        self.client.force_login(self.ana.usuario)
+        self.assertNotContains(self.client.get(url), "Ingresos por mes")
 
 
 class PermisosTests(PruebaBase):
@@ -66,10 +131,16 @@ class InicioTests(PruebaBase):
     def test_el_empleado_ve_solo_lo_suyo(self):
         self.client.force_login(self.ana.usuario)
         respuesta = self.client.get(reverse("inicio:home"))
-        self.assertContains(respuesta, "PROPIO")
-        self.assertContains(respuesta, "ANULADO")
-        self.assertContains(respuesta, "Inhabilitado")
-        self.assertNotContains(respuesta, "AJENO")
+        self.assertNotContains(respuesta, "servicios recientes")
+        self.assertContains(respuesta, "Liquidación de")
+        liquidacion = respuesta.context["liquidacion"]
+        self.assertEqual(liquidacion.empleado, self.ana)
+        self.assertEqual(str(liquidacion.total_generado), "1000.00")
+        self.assertEqual(str(liquidacion.total_comisiones), "400.00")
+        self.assertEqual(respuesta.context["servicios_del_mes"], 1)
+        self.assertContains(
+            respuesta, reverse("liquidaciones:mis_servicios_del_mes", args=[liquidacion.pk])
+        )
         self.assertEqual(respuesta.context["servicios_hoy"], 1)
         self.assertEqual(str(respuesta.context["comision_hoy"]), "400.00")
 

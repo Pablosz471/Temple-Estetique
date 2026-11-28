@@ -12,36 +12,88 @@ Inicio
 <h1>Hola, {{ user.first_name|default:user.username }}.</h1>
 <p>Resumen de la actividad del salón.</p>
 </div>
-<a class="boton" href="{% url 'operaciones:realizado_crear' %}">Registrar servicio</a>
 </div>
-<div class="resumen">
-<a href="{% url 'empleados:empleados' %}">
-<span>Empleado(s) activo(s)</span><strong>{{ empleados_activos }}</strong>
+<div class="tarjetas">
+<a class="tarjeta" href="{% url 'empleados:empleados' %}">
+    <span class="tarjeta-cabecera">
+        <span class="tarjeta-icono">{% include 'componentes/iconos/usuarios.svg' %}</span>
+        <span class="tarjeta-fecha">{% now "d M Y" %}</span>
+    </span>
+    <strong class="tarjeta-numero">{{ empleados_activos }}</strong>
+    <span class="tarjeta-titulo">Empleado(s) activo(s)</span>
 </a>
-<a href="{% url 'operaciones:realizados' %}">
-<span>Servicio(s) realizado(s) hoy</span><strong>{{ servicios_realizados_hoy }}</strong>
+<a class="tarjeta" href="{% url 'operaciones:realizados' %}">
+    <span class="tarjeta-cabecera">
+        <span class="tarjeta-icono">{% include 'componentes/iconos/destellos.svg' %}</span>
+        <span class="tarjeta-fecha">{% now "d M Y" %}</span>
+    </span>
+    <strong class="tarjeta-numero">{{ servicios_realizados_hoy }}</strong>
+    <span class="tarjeta-titulo">Servicio(s) realizado(s) hoy</span>
 </a>
-<a href="{% url 'asistencias:lista' %}">
-<span>Asistencias de hoy</span><strong>{{ asistencias_hoy }}</strong>
+<a class="tarjeta" href="{% url 'asistencias:lista' %}">
+    <span class="tarjeta-cabecera">
+        <span class="tarjeta-icono">{% include 'componentes/iconos/calendario.svg' %}</span>
+        <span class="tarjeta-fecha">{% now "d M Y" %}</span>
+    </span>
+    <strong class="tarjeta-numero">{{ asistencias_hoy }}</strong>
+    <span class="tarjeta-titulo">Asistencias de hoy</span>
 </a>
 </div>
-<div class="encabezado">
-<h2>Servicios realizados recientemente</h2>
-<a href="{% url 'operaciones:realizados' %}">Ver registros →</a>
+<section class="acciones-rapidas" aria-labelledby="titulo-acciones">
+<h2 id="titulo-acciones">Acciones rápidas</h2>
+<div class="acciones-rapidas-lista">
+<a class="accion-rapida" href="{% url 'empleados:empleado_crear' %}">
+    <span class="accion-icono">{% include 'componentes/iconos/usuario_nuevo.svg' %}</span>
+    <span class="accion-texto">Registrar empleado</span>
+    <span class="accion-flecha" aria-hidden="true">↗</span>
+</a>
+<a class="accion-rapida" href="{% url 'asistencias:lista' %}">
+    <span class="accion-icono">{% include 'componentes/iconos/entrada.svg' %}</span>
+    <span class="accion-texto">Registrar asistencia</span>
+    <span class="accion-flecha" aria-hidden="true">↗</span>
+</a>
+<a class="accion-rapida" href="{% url 'operaciones:realizado_crear' %}">
+    <span class="accion-icono">{% include 'componentes/iconos/destellos.svg' %}</span>
+    <span class="accion-texto">Registrar servicio realizado</span>
+    <span class="accion-flecha" aria-hidden="true">↗</span>
+</a>
+<a class="accion-rapida" href="{% url 'operaciones:servicio_crear' %}">
+    <span class="accion-icono">{% include 'componentes/iconos/nuevo.svg' %}</span>
+    <span class="accion-texto">Registrar nuevo servicio</span>
+    <span class="accion-flecha" aria-hidden="true">↗</span>
+</a>
 </div>
-<div class="lista-recientes">
-{% for realizado in ultimos_realizados %}
-<a href="{% url 'operaciones:realizados' %}">
-<span>
-<strong>{{ realizado.servicio.nombre_servicio }}</strong>
-<small>{{ realizado.empleado }} · {{ realizado.fecha_hora|date:'d/m/Y H:i' }}</small>
-</span>
-<span>$ {{ realizado.monto_servicio }}</span>
-</a>{% empty %}<div class="vacio">
-<h2>Todavía no hay servicios registrados</h2>
-<p>Cuando registres un servicio realizado, aparecerá acá.</p>
-<a href="{% url 'operaciones:realizado_crear' %}">Registrar un servicio →</a>
-</div>
-{% endfor %}
-</div>
+</section>
+{% include 'inicio/graficos.html' %}
+<section class="recientes" aria-labelledby="titulo-recientes">
+    <div class="recientes-cabecera">
+        <div>
+            <h2 id="titulo-recientes">Servicios realizados recientemente</h2>
+            <p>Los últimos 5 registrados</p>
+        </div>
+        <a href="{% url 'operaciones:realizados' %}">Ver registros →</a>
+    </div>
+    {% if ultimos_realizados %}
+    <ul class="recientes-lista">
+        {% for realizado in ultimos_realizados %}
+        <li>
+            <a href="{% url 'operaciones:realizados' %}">
+                <span class="recientes-icono">{% include 'componentes/iconos/destellos.svg' %}</span>
+                <span class="recientes-datos">
+                    <strong>{{ realizado.servicio.nombre_servicio }}</strong>
+                    <small>{{ realizado.empleado }} · {{ realizado.fecha_hora|date:'d/m/Y H:i' }}</small>
+                </span>
+                <span class="recientes-monto">$ {{ realizado.monto_servicio }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="recientes-vacio">
+        <h3>Todavía no hay servicios registrados</h3>
+        <p>Cuando registres un servicio realizado, aparecerá acá.</p>
+        <a href="{% url 'operaciones:realizado_crear' %}">Registrar un servicio →</a>
+    </div>
+    {% endif %}
+</section>
 {% endblock %}

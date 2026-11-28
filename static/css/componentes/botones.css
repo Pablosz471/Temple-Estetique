@@ -1,0 +1,40 @@
+/* Botones y sus variantes. */
+button,.boton {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:10px 19px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:var(--boton);
+  color:var(--boton-texto);
+  font-weight:650;
+  text-decoration:none;
+  cursor:pointer;
+}
+button:hover,.boton:hover {
+  background:var(--marca-oscura);
+  color:var(--boton-texto);
+}
+.secundario {
+  background:var(--papel);
+  color:var(--marca);
+  border-color:var(--borde);
+}
+.peligro {
+  background:#FBE2DC;
+  color:#8F2D24;
+  border-color:var(--error);
+}
+.peligro:hover {
+  background:var(--error);
+  color:var(--boton-texto);
+}
+.enlace-peligro {
+  color:var(--error);
+}
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}

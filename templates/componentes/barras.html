@@ -1,0 +1,14 @@
+{# Barras horizontales: espera `filas` y `vacio` (mensaje si no hay datos). #}
+{% if filas %}
+<ul class="barras">
+    {% for fila in filas %}
+    <li title="{{ fila.etiqueta }}: {{ fila.valor }} servicio{{ fila.valor|pluralize }}">
+        <span class="barras-etiqueta">{{ fila.etiqueta }}</span>
+        <strong>{{ fila.valor }}</strong>
+        <span class="barras-pista" aria-hidden="true"><span style="width:{{ fila.porcentaje }}%"></span></span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="grafico-vacio">{{ vacio }}</p>
+{% endif %}

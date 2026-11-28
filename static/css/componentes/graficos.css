@@ -1,0 +1,141 @@
+/* Tarjetas con gráficos de barras (pantallas de inicio). */
+.graficos {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-bottom:44px;
+}
+.grafico {
+  min-width:0;
+  padding:22px 24px 26px;
+  background:var(--tarjeta);
+  border-radius:16px;
+  box-shadow:0 8px 24px #6D512A14;
+}
+.grafico-ancho {
+  grid-column:1 / -1;
+}
+.grafico h2 {
+  margin:0;
+  font-size:18px;
+  font-weight:650;
+}
+.grafico-subtitulo {
+  margin:0 0 22px;
+  font-size:13px;
+}
+.grafico-vacio {
+  margin:0;
+  padding:24px 0;
+  text-align:center;
+  font-size:14px;
+}
+.grafico ul {
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+/* Barras horizontales */
+.barras li {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:4px 12px;
+  margin-top:16px;
+  font-size:14px;
+}
+.barras li:first-child {
+  margin-top:0;
+}
+.barras-etiqueta {
+  overflow-wrap:anywhere;
+}
+.barras-pista {
+  grid-column:1 / -1;
+  display:block;
+  height:8px;
+  background:var(--papel);
+  border-radius:999px;
+}
+.barras-pista span {
+  display:block;
+  height:100%;
+  background:var(--marca);
+  border-radius:999px;
+}
+
+/* Columnas */
+.grafico .columnas {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:1fr;
+  gap:8px;
+}
+.columnas li {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  text-align:center;
+}
+.columnas-area {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  height:200px;
+  /* Reserva lugar para el importe sobre la columna más alta. */
+  padding-top:24px;
+  border-bottom:1px solid var(--borde);
+}
+.columnas-area strong {
+  margin-bottom:4px;
+  font-size:13px;
+  line-height:20px;
+  white-space:nowrap;
+}
+.columnas-barra {
+  flex-shrink:0;
+  width:min(44px,70%);
+  background:var(--marca);
+  border-radius:4px 4px 0 0;
+}
+.columnas li:hover .columnas-barra,
+.barras li:hover .barras-pista span {
+  background:var(--marca-oscura);
+}
+.columnas-etiqueta {
+  margin-top:8px;
+  font-size:13px;
+  color:var(--suave);
+}
+
+/* Gráficos a media página: importes más chicos para que no se pisen. */
+.grafico:not(.grafico-ancho) .columnas {
+  gap:4px;
+}
+.grafico:not(.grafico-ancho) .columnas-area strong,
+.grafico:not(.grafico-ancho) .columnas-etiqueta {
+  font-size:11px;
+}
+/* Entre dos tarjetas del inicio del empleado. */
+.recientes+.graficos {
+  margin:20px 0;
+}
+
+/* Pantallas angostas */
+@media(max-width:760px) {
+  .graficos {
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .grafico {
+    padding:18px 14px 20px;
+  }
+  .grafico .columnas {
+    gap:2px;
+  }
+  .grafico .columnas-area strong,
+  .grafico .columnas-etiqueta {
+    font-size:9px;
+  }
+}

@@ -1,0 +1,12 @@
+{# Gráfico de columnas: espera `filas` y, si los valores son dinero, `importe`. #}
+<ul class="columnas">
+    {% for fila in filas %}
+    <li title="{{ fila.periodo }}: {% if importe %}$ {{ fila.valor|floatformat:'2g' }}{% else %}{{ fila.valor }} servicio{{ fila.valor|pluralize }}{% endif %}">
+        <span class="columnas-area">
+            <strong>{% if importe %}$ {{ fila.valor|floatformat:'0g' }}{% else %}{{ fila.valor }}{% endif %}</strong>
+            <span class="columnas-barra" aria-hidden="true" style="height:{{ fila.porcentaje }}%"></span>
+        </span>
+        <span class="columnas-etiqueta">{{ fila.etiqueta }}</span>
+    </li>
+    {% endfor %}
+</ul>

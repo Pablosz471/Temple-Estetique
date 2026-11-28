@@ -1,0 +1,102 @@
+/* Tablas, paginación, textos largos y colores por estado. */
+.acciones-tabla {
+  white-space:nowrap;
+}
+.acciones-tabla a+a {
+  margin-left:14px;
+}
+.tabla-scroll {
+  overflow-x:auto;
+  background:var(--papel);
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:620px;
+}
+caption {
+  text-align:left;
+  padding:14px 20px;
+  font-size:13px;
+  color:var(--suave);
+}
+th {
+  text-align:left;
+  background:#EAD8B7;
+  font-size:13px;
+  font-weight:650;
+}
+th,td {
+  padding:16px 20px;
+  border-bottom:1px solid var(--borde);
+}
+td {
+  font-size:14px;
+}
+td a {
+  text-decoration:none;
+}
+tr:last-child td {
+  border-bottom:0;
+}
+.numero {
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.paginacion {
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  margin-top:24px;
+  font-size:14px;
+}
+.texto-largo summary {
+  cursor:pointer;
+  list-style:none;
+}
+.texto-largo summary::-webkit-details-marker {
+  display:none;
+}
+.texto-largo .ver-mas,.texto-largo .ver-menos {
+  color:var(--marca-oscura);
+  font-weight:600;
+  text-decoration:underline;
+  margin-left:6px;
+  white-space:nowrap;
+}
+.texto-largo .ver-menos,
+.texto-largo[open] .ver-mas,
+.texto-largo[open] .texto-corto {
+  display:none;
+}
+.texto-largo[open] .ver-menos {
+  display:inline;
+  margin-left:0;
+}
+.texto-largo p {
+  max-width:40ch;
+  margin:8px 0 0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+tr.inhabilitado td {
+  background:#ffa08323;
+  color:#6B3F2E;
+}
+tr.inhabilitado .enlace-peligro {
+  color:#9C3224;
+}
+tr.accion-creacion td {
+  background:#dce0b47b;
+}
+tr.accion-modificacion td {
+  background:#fbe6a963;
+}
+tr.accion-inhabilitacion td {
+  background:#ffa08323;
+}
+tr.accion-ingreso td,tr.accion-ingreso_fallido td {
+  background:#83f6fe20;
+}

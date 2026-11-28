@@ -1,0 +1,33 @@
+/* Franja de totales (inicio del empleado y liquidaciones). */
+.resumen {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:0;
+  background:var(--papel);
+  border-radius:var(--radio);
+  margin:32px 0 44px;
+  padding:12px;
+}
+.resumen a,.resumen>div {
+  padding:20px 24px;
+  text-decoration:none;
+  color:var(--marca-oscura);
+}
+.resumen span {
+  display:block;
+  font-size:14px;
+}
+.resumen strong {
+  font-size:38px;
+  font-weight:650;
+}
+
+/* Pantallas angostas */
+@media(max-width:760px) {
+  .resumen {
+    grid-template-columns:1fr 1fr;
+  }
+  .resumen a,.resumen>div {
+    padding:14px;
+  }
+}

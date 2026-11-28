@@ -9,7 +9,20 @@
         Inicio
         {% endblock %}
         · {{ organizacion_nombre }}</title>
-        <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=12">
+        {# El orden importa: primero lo general y después lo específico. #}
+        <link rel="stylesheet" href="{% static 'css/variables.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/base.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/estructura.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/botones.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/formularios.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/contenido.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/resumen.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/tablas.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/filtros.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/componentes/graficos.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/paginas/acceso.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/paginas/inicio.css' %}?v=19">
+        <link rel="stylesheet" href="{% static 'css/paginas/liquidaciones.css' %}?v=19">
         <link rel="icon" type="image/png" href="{% static 'css/media/logo_temple.png' %}">
     </head>
     <body>

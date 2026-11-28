@@ -1,0 +1,106 @@
+/* Encabezados, paneles, listas, avisos y ventanas modales. */
+.encabezado {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:26px;
+}
+.encabezado p {
+  margin-bottom:0;
+}
+.encabezado h2 {
+  margin:0;
+}
+.panel {
+  background:var(--papel);
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+  padding:30px;
+}
+.lista-recientes {
+  border-top:1px solid var(--borde);
+}
+.fila {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:18px 4px;
+  border-bottom:1px solid var(--borde);
+  text-decoration:none;
+  color:var(--texto);
+}
+.lista-recientes small {
+  display:block;
+}
+.modal {
+  max-width:440px;
+  padding:28px;
+  background:var(--fondo);
+  color:var(--texto);
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+}
+.modal::backdrop {
+  background:#0007;
+}
+.modal h2 {
+  margin-top:0;
+}
+.punto {
+  display:inline-block;
+  width:10px;
+  height:10px;
+  margin-right:8px;
+  border-radius:50%;
+  background:#2E7D32;
+}
+.punto.finalizado {
+  background:#C62828;
+}
+.vacio {
+  text-align:center;
+  padding:60px 24px;
+  border:1px dashed var(--marca);
+  border-radius:var(--radio);
+}
+.vacio h2 {
+  margin-bottom:10px;
+}
+.aviso {
+  padding:15px 20px;
+  margin-bottom:24px;
+  border-left:4px solid var(--marca);
+  background:var(--papel);
+  color:var(--texto);
+  border-radius:0 10px 10px 0;
+}
+.aviso.success {
+  border-left-color:var(--exito);
+  background:#DDF7EE;
+  color:#086B4E;
+}
+.aviso.error {
+  border-left-color:var(--error);
+  background:#FBE2DC;
+  color:#8F2D24;
+}
+.lista-recientes .inhabilitado {
+  background:#ffa08323;
+  color:#6B3F2E;
+}
+
+/* Pantallas angostas */
+@media(max-width:760px) {
+  .panel {
+    padding:22px;
+  }
+  .encabezado {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .encabezado {
+    gap:16px;
+  }
+}

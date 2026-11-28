@@ -1,0 +1,52 @@
+/* Pantalla de ingreso. */
+.acceso {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:72px;
+  align-items:center;
+  padding:32px 0;
+}
+.introduccion h1 {
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.1;
+  letter-spacing:-2px;
+}
+.introduccion>p {
+  max-width:36ch;
+}
+.nota {
+  margin-top:44px;
+  padding-top:20px;
+  border-top:1px solid var(--borde);
+  color:var(--suave);
+  font-size:14px;
+  max-width:40ch;
+}
+.auth-marca {
+  display:grid;
+  justify-items:center;
+  margin-bottom:20px;
+}
+.logo-acceso {
+  width:180px;
+  height:180px;
+  object-fit:contain;
+}
+
+/* Pantallas angostas */
+@media(max-width:760px) {
+  .acceso {
+    grid-template-columns:1fr;
+    gap:28px;
+    padding:0;
+  }
+  .introduccion h1 {
+    font-size:38px;
+  }
+  .introduccion h1 br {
+    display:none;
+  }
+  .nota {
+    margin-top:16px;
+  }
+}
