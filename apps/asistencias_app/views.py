@@ -47,7 +47,7 @@ class AsistenciaListView(TablaAdminMixin):
     filtros = (
         {
             "param": "empleado", "etiqueta": "Empleado", "campo": "empleado",
-            "opciones": lambda: [(str(e.pk), str(e), e.pk) for e in Empleado.objects.all()],
+            "opciones": lambda: [(str(e.pk), str(e), e.pk) for e in Empleado.que_atienden()],
         },
         {
             "param": "situacion", "etiqueta": "Situación", "campo": "fecha_hora_salida__isnull",
@@ -99,7 +99,7 @@ class AsistenciaListView(TablaAdminMixin):
             )
         }
         resultado = []
-        for empleado in Empleado.objects.filter(activo=True):
+        for empleado in Empleado.que_atienden().filter(activo=True):
             asistencia = de_hoy.get(empleado.pk)
             if asistencia is None:
                 estado = "sin"

@@ -2,6 +2,7 @@ from datetime import date, datetime
 from django.urls import reverse
 from django.utils import timezone
 from inicio.estadisticas import graficos, graficos_de_empleado
+from apps.asistencias_app.models import RegistroAsistencia
 from apps.liquidaciones_app.models import RegistroMensual
 from apps.pruebas import CLAVE, PruebaBase
 from cuentas.models import Usuario
@@ -84,6 +85,39 @@ class GraficosTests(PruebaBase):
         self.assertContains(self.client.get(url), "$ 128.400</strong>")
         self.client.force_login(self.ana.usuario)
         self.assertNotContains(self.client.get(url), "Ingresos por mes")
+
+
+class AdministradoresFueraDeLaOperacionTests(PruebaBase):
+    def setUp(self):
+        self.jefa = self.crear_empleado("jefa", "20111222", admin=True)
+        self.ana = self.crear_empleado("ana", "30111222")
+        self.client.force_login(self.jefa.usuario)
+
+    def test_no_se_les_registra_asistencia_ni_servicios(self):
+        url = reverse("asistencias:marcar")
+        self.client.post(url, {"empleado": self.jefa.pk, "accion": "ingreso"})
+        self.assertFalse(self.jefa.asistencias.exists())
+
+        panel = self.client.get(reverse("asistencias:lista"))
+        self.assertEqual([e["empleado"] for e in panel.context["empleados"]], [self.ana])
+
+        # Aunque tuviera una asistencia abierta de antes, no se puede elegir.
+        RegistroAsistencia.objects.create(empleado=self.jefa, fecha_hora_ingreso=timezone.now())
+        formulario = self.client.get(reverse("operaciones:realizado_crear")).context["form"]
+        self.assertNotIn(self.jefa, formulario.fields["empleado"].queryset)
+
+    def test_no_aparecen_en_los_filtros_ni_en_liquidaciones(self):
+        for nombre in ("asistencias:lista", "operaciones:realizados"):
+            filtros = self.client.get(reverse(nombre)).context["filtros_ui"]
+            opciones = next(f for f in filtros if f["param"] == "empleado")["opciones"]
+            self.assertEqual([o["etiqueta"] for o in opciones], ["ana Prueba"])
+
+        url = reverse("liquidaciones:lista")
+        self.assertEqual(list(self.client.get(url).context["empleados"]), [self.ana])
+        self.assertEqual(self.client.get(url, {"empleado": self.jefa.pk}).status_code, 404)
+        registro = RegistroMensual.actualizar(self.jefa.pk, 2026, 3)
+        detalle = reverse("liquidaciones:servicios", args=[registro.pk])
+        self.assertEqual(self.client.get(detalle).status_code, 404)
 
 
 class PermisosTests(PruebaBase):

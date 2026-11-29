@@ -125,6 +125,30 @@ class RegistrarServicioTests(TestCase):
         filtro = next(f for f in respuesta.context["filtros_ui"] if f["param"] == "servicio")
         self.assertEqual([o["etiqueta"] for o in filtro["opciones"]], ["Limpieza facial"])
 
+    def test_la_lista_de_servicios_pagina_de_a_20_y_filtra_por_estado(self):
+        for numero in range(24):
+            Servicio.objects.create(
+                nombre_servicio=f"Servicio {numero:02}", descripcion="Prueba",
+                precio=Decimal("100"), activo=numero >= 2,
+            )
+        self.client.force_login(self.admin)
+        url = reverse("operaciones:servicios")
+
+        primera = self.client.get(url)
+        self.assertEqual(len(primera.context["filas"]), 20)
+        self.assertContains(primera, "Siguiente")
+        segunda = self.client.get(url, {"page": 2})
+        self.assertEqual(len(segunda.context["filas"]), 5)
+        self.assertContains(segunda, "Anterior")
+
+        for estado, cantidad in (("habilitado", 23), ("inhabilitado", 2)):
+            respuesta = self.client.get(url, {"estado": estado})
+            self.assertEqual(respuesta.context["paginator"].count, cantidad)
+        # El filtro se conserva al cambiar de página.
+        self.assertContains(
+            self.client.get(url, {"estado": "habilitado"}), "?estado=habilitado&page=2"
+        )
+
     def opciones(self):
         return list(RegistrarServicioForm().fields["empleado"].queryset)
 

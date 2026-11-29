@@ -20,29 +20,25 @@ class HistorialTests(PruebaBase):
         servicio.save(update_fields=["activo"])
         self.assertEqual(self.ultima_accion(), RegistroCambio.Accion.MODIFICACION)
 
-    def test_muestra_diez_registros_y_ver_mas_los_extiende(self):
+    def test_muestra_20_registros_por_pagina(self):
         self.client.force_login(self.crear_empleado("jefa", "20111222", admin=True).usuario)
         for numero in range(25):
             Servicio.objects.create(nombre_servicio=f"Corte {numero}", descripcion="Prueba", precio=1)
         total = RegistroCambio.objects.count()
         url = reverse("auditoria:lista")
 
-        respuesta = self.client.get(url)
-        self.assertEqual(len(respuesta.context["page_obj"]), 10)
-        self.assertContains(respuesta, 'href="?mostrar=20"')
+        primera = self.client.get(url)
+        self.assertEqual(len(primera.context["page_obj"]), 20)
+        self.assertContains(primera, "Siguiente")
+        self.assertNotContains(primera, "Anterior")
 
-        self.assertNotContains(respuesta, 'id="ver-menos-registros"')
+        segunda = self.client.get(url, {"page": 2})
+        self.assertEqual(len(segunda.context["page_obj"]), total - 20)
+        self.assertContains(segunda, "Anterior")
 
-        respuesta = self.client.get(url, {"mostrar": 20})
-        self.assertEqual(len(respuesta.context["page_obj"]), 20)
-        self.assertContains(respuesta, 'id="ver-menos-registros"')
-
-        respuesta = self.client.get(url, {"mostrar": total})
-        self.assertEqual(len(respuesta.context["page_obj"]), total)
-        self.assertNotContains(respuesta, 'id="ver-mas-registros"')
-
-        respuesta = self.client.get(url, {"mostrar": "abc"})
-        self.assertEqual(len(respuesta.context["page_obj"]), 10)
+        # El filtro se conserva al cambiar de página.
+        filtrada = self.client.get(url, {"accion": "creacion"})
+        self.assertContains(filtrada, "?accion=creacion&page=2")
 
     def test_el_filtro_ofrece_inhabilitacion_y_no_eliminacion(self):
         self.client.force_login(self.crear_empleado("jefa", "20111222", admin=True).usuario)

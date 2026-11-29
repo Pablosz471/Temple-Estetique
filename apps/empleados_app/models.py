@@ -74,6 +74,16 @@ class Empleado(models.Model):
     def __str__(self):
         return f"{self.nombre} {self.apellido}"
 
+    @classmethod
+    def que_atienden(cls):
+        """Empleados que registran asistencias, servicios y liquidaciones.
+
+        Los administradores y superusuarios quedan afuera.
+        """
+        return cls.objects.exclude(rol__nombre_rol=Rol.ADMINISTRADOR).exclude(
+            usuario__is_superuser=True
+        )
+
     def save(self, *args, **kwargs):
         with transaction.atomic():
             super().save(*args, **kwargs)

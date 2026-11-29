@@ -30,7 +30,13 @@ class ServicioListView(TablaAdminMixin):
         ("precio", "Precio (menor a mayor)", ("precio",)),
         ("-precio", "Precio (mayor a menor)", ("-precio",)),
     )
-    
+    filtros = (
+        {
+            "param": "estado", "etiqueta": "Estado", "campo": "activo",
+            "opciones": [("habilitado", "Habilitado", True), ("inhabilitado", "Inhabilitado", False)],
+        },
+    )
+
     def valores(self, o): return (o.nombre_servicio, o.descripcion, f"$ {o.precio}",Estado(o.activo, "Habilitado", "Inhabilitado"))
     def editar_url(self, o): return reverse_lazy("operaciones:servicio_editar", args=[o.pk])
     def eliminar_url(self, o): return reverse_lazy("operaciones:servicio_eliminar", args=[o.pk])
@@ -49,14 +55,12 @@ class RealizadoListView(TablaAdminMixin):
     ordenes = (
         ("-fecha", "Fecha (más reciente)", ("-fecha_hora",)),
         ("fecha", "Fecha (más antigua)", ("fecha_hora",)),
-        ("nombre", "Nombre (A-Z)", ("empleado__apellido", "empleado__nombre")),
-        ("-nombre", "Nombre (Z-A)", ("-empleado__apellido", "-empleado__nombre")),
     )
     campo_fecha = "fecha_hora"
     filtros = (
         {
             "param": "empleado", "etiqueta": "Empleado", "campo": "empleado",
-            "opciones": lambda: [(str(e.pk), str(e), e.pk) for e in Empleado.objects.all()],
+            "opciones": lambda: [(str(e.pk), str(e), e.pk) for e in Empleado.que_atienden()],
         },
         {
             "param": "servicio", "etiqueta": "Servicio", "campo": "servicio",

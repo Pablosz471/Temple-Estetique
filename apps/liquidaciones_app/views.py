@@ -14,7 +14,7 @@ class LiquidacionesView(AdminMixin, TemplateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update(
-            empleados=Empleado.objects.all(),
+            empleados=Empleado.que_atienden(),
             empleado=None,
             registros=[],
             meses=[],
@@ -22,7 +22,7 @@ class LiquidacionesView(AdminMixin, TemplateView):
         )
         empleado_id = self.request.GET.get("empleado", "")
         if empleado_id.isdigit():
-            empleado = get_object_or_404(Empleado, pk=empleado_id)
+            empleado = get_object_or_404(Empleado.que_atienden(), pk=empleado_id)
             ctx.update(_meses_de(empleado, self.request.GET.get("mes", "")))
         return ctx
 
@@ -48,7 +48,9 @@ class _ServiciosDelMes(ListView):
     incluir_inhabilitados = False
 
     def buscar_registro(self):
-        return get_object_or_404(RegistroMensual, pk=self.kwargs["pk"])
+        return get_object_or_404(
+            RegistroMensual, pk=self.kwargs["pk"], empleado__in=Empleado.que_atienden()
+        )
 
     def get_queryset(self):
         registro = self.buscar_registro()

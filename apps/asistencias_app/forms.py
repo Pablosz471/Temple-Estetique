@@ -7,7 +7,7 @@ from .services import cerrar_vencidas
 
 
 class MarcarAsistenciaForm(forms.Form):
-    empleado = forms.ModelChoiceField(queryset=Empleado.objects.filter(activo=True))
+    empleado = forms.ModelChoiceField(queryset=Empleado.que_atienden().filter(activo=True))
     accion = forms.ChoiceField(
         choices=[("ingreso", "Ingreso"), ("salida", "Salida"), ("reabrir", "Reabrir")]
     )
@@ -20,7 +20,7 @@ class IngresoAsistenciaForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["empleado"].queryset = Empleado.objects.filter(activo=True)
+        self.fields["empleado"].queryset = Empleado.que_atienden().filter(activo=True)
 
     def clean_empleado(self):
         cerrar_vencidas()
