@@ -61,6 +61,42 @@ textarea {
   flex-wrap:wrap;
 }
 
+/* Contraseñas: botón del ojo dentro del campo. */
+.campo-clave {
+  position:relative;
+}
+.campo-clave input {
+  padding-right:52px;
+}
+/* Edge agrega su propio ojo: se oculta para que no haya dos. */
+.campo-clave input::-ms-reveal {
+  display:none;
+}
+.campo-clave .ver-clave {
+  position:absolute;
+  top:50%;
+  right:4px;
+  transform:translateY(-50%);
+  width:40px;
+  min-height:38px;
+  padding:0;
+  background:transparent;
+  color:var(--texto);
+}
+.campo-clave .ver-clave:hover {
+  background:var(--papel);
+}
+.ver-clave span {
+  display:flex;
+}
+.ver-clave .icono-ocultar,
+.ver-clave[aria-pressed="true"] .icono-ver {
+  display:none;
+}
+.ver-clave[aria-pressed="true"] .icono-ocultar {
+  display:flex;
+}
+
 /* Pantallas angostas */
 @media(max-width:760px) {
   .form-contenedor h1 {

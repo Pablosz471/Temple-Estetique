@@ -1,0 +1,29 @@
+{# Agrega a cada campo de contraseña un botón con ojo para mostrarla u ocultarla. #}
+<template id="icono-ver-clave"><span class="icono-ver">{% include 'componentes/iconos/ojo.svg' %}</span><span class="icono-ocultar">{% include 'componentes/iconos/ojo_tachado.svg' %}</span></template>
+<script>
+    (function () {
+        const iconos = document.getElementById("icono-ver-clave");
+        document.querySelectorAll('input[type="password"]').forEach(function (campo) {
+            const caja = document.createElement("div");
+            caja.className = "campo-clave";
+            campo.before(caja);
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "ver-clave";
+            boton.appendChild(iconos.content.cloneNode(true));
+            caja.append(campo, boton);
+
+            function mostrar(visible) {
+                campo.type = visible ? "text" : "password";
+                const texto = visible ? "Ocultar contraseña" : "Mostrar contraseña";
+                boton.setAttribute("aria-label", texto);
+                boton.setAttribute("aria-pressed", visible ? "true" : "false");
+                boton.title = texto;
+            }
+            mostrar(false);
+            boton.addEventListener("click", function () { mostrar(campo.type === "password"); });
+            // Al enviar vuelve a ocultarse, para que el navegador la trate como contraseña.
+            campo.form.addEventListener("submit", function () { mostrar(false); });
+        });
+    })();
+</script>
