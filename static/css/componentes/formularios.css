@@ -97,6 +97,25 @@ textarea {
   display:flex;
 }
 
+/* Datos que se muestran en un formulario pero no se pueden cambiar. */
+.datos-fijos {
+  margin:0 0 22px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--borde);
+}
+.datos-fijos>div {
+  margin-bottom:12px;
+}
+.datos-fijos dt {
+  font-size:13px;
+  color:var(--suave);
+}
+.datos-fijos dd {
+  margin:2px 0 0;
+  font-weight:650;
+  overflow-wrap:anywhere;
+}
+
 /* Pantallas angostas */
 @media(max-width:760px) {
   .form-contenedor h1 {

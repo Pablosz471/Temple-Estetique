@@ -45,6 +45,8 @@ class ServicioListView(TablaAdminMixin):
 class RealizadoListView(TablaAdminMixin):
     model = ServicioRealizado
     template_name = "servicios/realizados.html"
+    editar_texto = "Editar observación"
+    editar_icono = "componentes/iconos/observacion.svg"
     dias_del_resumen = 30
     titulo = "Servicios realizados"
     descripcion = "Consultá los servicios realizados."
@@ -134,9 +136,9 @@ class RealizadoCreateView(AdminMixin, GuardarMixin, CreateView):
 class RealizadoUpdateView(AdminMixin, GuardarMixin, UpdateView):
     model = ServicioRealizado
     form_class = EditarRealizadoForm
-    template_name = "componentes/crud_form.html"
+    template_name = "servicios/editar_observacion.html"
     success_url = reverse_lazy("operaciones:realizados")
-    titulo = "Editar servicio realizado"
+    titulo = "Editar observación"
 
     def post(self, request, *args, **kwargs):
         cerrar_vencidas()

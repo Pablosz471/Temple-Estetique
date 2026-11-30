@@ -38,8 +38,6 @@ class AsistenciaListView(TablaAdminMixin):
     ordenes = (
         ("-fecha", "Fecha (más reciente)", ("-fecha_hora_ingreso",)),
         ("fecha", "Fecha (más antigua)", ("fecha_hora_ingreso",)),
-        ("nombre", "Nombre (A-Z)", ("empleado__apellido", "empleado__nombre")),
-        ("-nombre", "Nombre (Z-A)", ("-empleado__apellido", "-empleado__nombre")),
         ("-comision", "Comisión (mayor a menor)", ("-comision_diaria",)),
         ("comision", "Comisión (menor a mayor)", ("comision_diaria",)),
     )
@@ -125,10 +123,6 @@ class MisAsistenciasListView(EmpleadoSoloLecturaMixin, ListadoMixin, ListView):
     )
     campo_fecha = "fecha_hora_ingreso"
     filtros = (
-        {
-            "param": "situacion", "etiqueta": "Situación", "campo": "fecha_hora_salida__isnull",
-            "opciones": [("encurso", "En curso", True), ("cerrada", "Cerrada", False)],
-        },
         {
             "param": "registro", "etiqueta": "Registro", "campo": "activo",
             "opciones": [("activa", "Activa", True), ("inhabilitada", "Inhabilitada", False)],

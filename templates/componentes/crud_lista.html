@@ -38,7 +38,7 @@
         {% else %}{{ valor|default:"—" }}{% endif %}
       </td>{% endfor %}
       {% if not solo_lectura %}<td class="acciones-tabla">{% if fila.editar_url %}
-        <a class="boton-icono" href="{{ fila.editar_url }}" title="Editar">{% include 'componentes/iconos/editar.svg' %}<span class="solo-lector">Editar</span></a>
+        <a class="boton-icono" href="{{ fila.editar_url }}" title="{{ editar_texto }}">{% include editar_icono %}<span class="solo-lector">{{ editar_texto }}</span></a>
         <a class="boton-icono {% if fila.inhabilitada %}boton-icono-alta{% else %}boton-icono-baja{% endif %}" href="{{ fila.eliminar_url }}" title="{{ fila.baja_texto }}">{% if fila.inhabilitada %}{% include 'componentes/iconos/habilitar.svg' %}{% else %}{% include 'componentes/iconos/inhabilitar.svg' %}{% endif %}<span class="solo-lector">{{ fila.baja_texto }}</span></a>
       {% else %}Solo superusuario{% endif %}</td>{% endif %}
     </tr>{% endfor %}

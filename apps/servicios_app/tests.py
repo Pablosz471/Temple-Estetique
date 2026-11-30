@@ -149,6 +149,34 @@ class RegistrarServicioTests(TestCase):
             self.client.get(url, {"estado": "habilitado"}), "?estado=habilitado&page=2"
         )
 
+    def test_de_un_realizado_solo_se_edita_la_observacion(self):
+        asistencia = registrar_ingreso(self.empleado)
+        otro = Servicio.objects.create(
+            nombre_servicio="Manicura", descripcion="Prueba", precio=Decimal("100")
+        )
+        realizado = ServicioRealizado.objects.create(
+            empleado=self.empleado, Registro_asistencia=asistencia, servicio=self.facial,
+            fecha_hora=asistencia.fecha_hora_ingreso, monto_servicio=Decimal("8000"),
+        )
+        self.client.force_login(self.admin)
+        url = reverse("operaciones:realizado_editar", args=[realizado.pk])
+
+        self.client.post(url, {"servicio": otro.pk, "observacion": "Piel sensible"})
+
+        realizado.refresh_from_db()
+        self.assertEqual(realizado.observacion, "Piel sensible")
+        self.assertEqual(realizado.servicio, self.facial)
+        self.assertEqual(realizado.monto_servicio, Decimal("8000"))
+        formulario = self.client.get(url)
+        self.assertEqual(list(formulario.context["form"].fields), ["observacion"])
+        self.assertNotContains(formulario, "<select")
+        self.assertContains(formulario, "<dd>Limpieza facial</dd>")
+        self.assertContains(formulario, "<dd>María López</dd>")
+        admin = reverse("admin:servicios_app_serviciorealizado_change", args=[realizado.pk])
+        self.assertNotContains(self.client.get(admin), 'name="servicio"')
+        lista = self.client.get(reverse("operaciones:realizados"))
+        self.assertContains(lista, 'title="Editar observación"')
+
     def opciones(self):
         return list(RegistrarServicioForm().fields["empleado"].queryset)
 

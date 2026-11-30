@@ -1,0 +1,8 @@
+{% extends 'componentes/crud_form.html' %}
+
+{% block datos_fijos %}
+<dl class="datos-fijos">
+    <div><dt>Servicio</dt><dd>{{ object.servicio }}</dd></div>
+    <div><dt>Empleado</dt><dd>{{ object.empleado }}</dd></div>
+</dl>
+{% endblock %}

@@ -31,6 +31,8 @@ class TablaAdminMixin(AdminMixin, ListadoMixin, ListView):
     paginate_by = 20
     columnas = ()
     crear_url = ""
+    editar_texto = "Editar"
+    editar_icono = "componentes/iconos/editar.svg"
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -40,6 +42,8 @@ class TablaAdminMixin(AdminMixin, ListadoMixin, ListView):
             columnas=self.columnas,
             crear_url=self.crear_url,
             lista_url=self.lista_url,
+            editar_texto=self.editar_texto,
+            editar_icono=self.editar_icono,
         )
         ctx["filas"] = [
             {

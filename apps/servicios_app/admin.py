@@ -60,7 +60,8 @@ class ServicioRealizadoAdmin(admin.ModelAdmin):
     def get_readonly_fields(self, request, obj=None):
         if obj is None:
             return []
-        return ["empleado", "Registro_asistencia", "fecha_hora", "monto_servicio", "activo"]
+        return ["empleado", "Registro_asistencia", "fecha_hora", "monto_servicio",
+                "servicio", "activo"]
 
     def get_form(self, request, obj=None, **kwargs):
         kwargs["form"] = RegistrarServicioForm if obj is None else EditarRealizadoForm
