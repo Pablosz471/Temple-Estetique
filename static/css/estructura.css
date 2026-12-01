@@ -149,6 +149,22 @@ main {
   margin:0 auto;
   padding:36px 24px 72px;
 }
+/* Al cambiar de pantalla, el contenido aparece subiendo suavemente.
+   Solo en las páginas con menú; la cabecera y el menú quedan quietos. */
+.navegacion~main {
+  animation:entrar-pantalla .45s ease-out backwards;
+}
+@keyframes entrar-pantalla {
+  from {
+    opacity:0;
+    translate:0 14px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .navegacion~main {
+    animation:none;
+  }
+}
 .navegacion .a-la-derecha,.acciones .a-la-derecha {
   margin-left:auto;
 }
