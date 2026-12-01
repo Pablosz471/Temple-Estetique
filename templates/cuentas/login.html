@@ -6,6 +6,12 @@ Iniciar sesión
 {% endblock %}
 
 {% block content %}
+{# Hojas decorativas, como las del logo. #}
+<div class="hojas" aria-hidden="true">
+    {% for numero in "123456" %}
+    <span class="hoja">{% include 'componentes/iconos/hoja.svg' %}</span>
+    {% endfor %}
+</div>
 <div class="acceso">
     <section class="introduccion">
         <p class="antetitulo">Belleza, bienestar y confianza</p>

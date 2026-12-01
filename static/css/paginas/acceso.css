@@ -47,6 +47,105 @@
     animation:none;
   }
 }
+/* Hojas que caen detrás del contenido, sin estorbar los clics. */
+.hojas {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.hoja {
+  position:absolute;
+  top:-80px;
+  color:var(--marca);
+  opacity:0;
+  animation:caer-hoja linear infinite;
+}
+.hoja svg {
+  display:block;
+  width:100%;
+}
+/* Cada hoja tiene su lugar, tamaño, velocidad e inclinación.*/
+.hoja:nth-child(1) {
+  left:5%;
+  width:28px;
+  animation-duration:14s;
+  animation-delay:0s;
+  --giro:-35deg;
+}
+.hoja:nth-child(2) {
+  left:18%;
+  width:20px;
+  animation-duration:18s;
+  animation-delay:-7s;
+  --giro:40deg;
+}
+.hoja:nth-child(3) {
+  left:39%;
+  width:24px;
+  animation-duration:16s;
+  animation-delay:-12s;
+  --giro:-70deg;
+}
+.hoja:nth-child(4) {
+  left:57%;
+  width:18px;
+  animation-duration:20s;
+  animation-delay:-3s;
+  --giro:25deg;
+}
+.hoja:nth-child(5) {
+  left:78%;
+  width:26px;
+  animation-duration:15s;
+  animation-delay:-9s;
+  --giro:50deg;
+}
+.hoja:nth-child(6) {
+  left:92%;
+  width:22px;
+  animation-duration:17s;
+  animation-delay:-14s;
+  --giro:-25deg;
+}
+/* Baja balanceándose y girando; aparece arriba y se desvanece abajo. */
+@keyframes caer-hoja {
+  0% {
+    opacity:0;
+    translate:0 0;
+    rotate:var(--giro);
+  }
+  10% {
+    opacity:.55;
+  }
+  25% {
+    translate:30px 27vh;
+    rotate:calc(var(--giro) + 60deg);
+  }
+  50% {
+    translate:-20px 55vh;
+    rotate:calc(var(--giro) - 20deg);
+  }
+  75% {
+    translate:25px 82vh;
+    rotate:calc(var(--giro) + 80deg);
+  }
+  85% {
+    opacity:.55;
+  }
+  100% {
+    opacity:0;
+    translate:0 calc(100vh + 80px);
+    rotate:calc(var(--giro) + 30deg);
+  }
+}
+/* Sin movimiento para quien lo pide en su sistema. */
+@media(prefers-reduced-motion:reduce) {
+  .hojas {
+    display:none;
+  }
+}
 .tarjeta-acceso {
   padding:34px;
   background:var(--tarjeta);
