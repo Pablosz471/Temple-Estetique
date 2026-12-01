@@ -1,10 +1,12 @@
 <form method="get" class="controles">
     <div class="controles-barra">
+        {% if not sin_buscador %}
         <div class="campo controles-buscar">
             <label for="buscar" class="solo-lector">Buscar</label>
             <input id="buscar" name="q" value="{{ request.GET.q }}" maxlength="100" type="search" placeholder="Buscar...">
         </div>
         <button type="submit">Buscar</button>
+        {% endif %}
 
         {% if orden_opciones or filtros_ui or fecha_ui %}
         <button type="button" class="secundario" id="alternar-filtros"

@@ -10,20 +10,20 @@
         {% endblock %}
         · {{ organizacion_nombre }}</title>
         {# El orden importa: primero lo general y después lo específico. #}
-        <link rel="stylesheet" href="{% static 'css/variables.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/base.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/estructura.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/botones.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/formularios.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/contenido.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/resumen.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/tablas.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/filtros.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/graficos.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/componentes/indicadores.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/paginas/acceso.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/paginas/inicio.css' %}?v=37">
-        <link rel="stylesheet" href="{% static 'css/paginas/liquidaciones.css' %}?v=37">
+        <link rel="stylesheet" href="{% static 'css/variables.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/base.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/estructura.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/botones.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/formularios.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/contenido.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/resumen.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/tablas.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/filtros.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/graficos.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/componentes/indicadores.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/paginas/acceso.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/paginas/inicio.css' %}?v=39">
+        <link rel="stylesheet" href="{% static 'css/paginas/liquidaciones.css' %}?v=39">
         <link rel="icon" type="image/png" href="{% static 'css/media/logo_temple.png' %}">
     </head>
     <body>
@@ -37,21 +37,28 @@
 
             {% if user.is_authenticated %}
             <div class="sesion">
-                <span>{{ user.get_full_name|default:user.username }}<small>
-                {% if user.is_superuser %}
-                Superusuario
-                {% elif user.es_administrador %}
-                Administrador
-                {% else %}
-                Empleado
-                {% endif %}
-                </small>
-                </span>
+                <div class="sesion-usuario">
+                    <button class="boton-usuario" type="button" popovertarget="datos-usuario" title="Ver mis datos">{% include 'componentes/iconos/usuario.svg' %}<span class="solo-lector">Ver mis datos</span></button>
+                    <span>{{ user.get_full_name|default:user.username }}<small>
+                    {% if user.is_superuser %}
+                    Superusuario
+                    {% elif user.es_administrador %}
+                    Administrador
+                    {% else %}
+                    Empleado
+                    {% endif %}
+                    </small>
+                    </span>
+                </div>
                 <form method="post" action="{% url 'cuentas:logout' %}">{% csrf_token %}<button class="secundario" type="submit">Cerrar sesión</button>
                 </form>
             </div>
             {% endif %}
         </header>
+
+        {% if user.is_authenticated %}
+        {% include 'componentes/datos_usuario.html' %}
+        {% endif %}
 
         {% if user.is_authenticated %}
         <nav class="navegacion" aria-label="Principal">

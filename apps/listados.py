@@ -108,6 +108,8 @@ class ListadoMixin:
         if ctx["fecha_ui"]:
             activos += bool(ctx["fecha_ui"]["desde"]) + bool(ctx["fecha_ui"]["hasta"])
         ctx["filtros_activos"] = activos
+        # Las listas sin campos de búsqueda no muestran el buscador.
+        ctx["sin_buscador"] = not self.busqueda
         ctx["hay_criterios"] = bool(get.get("q", "").strip() or activos or get.get("orden"))
 
         return ctx

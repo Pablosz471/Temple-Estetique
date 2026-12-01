@@ -1,0 +1,40 @@
+{# Mini modal con los datos personales de quien inició sesión. Lo abre el ícono de la cabecera. #}
+<div class="datos-usuario" id="datos-usuario" popover role="dialog" aria-labelledby="datos-usuario-titulo">
+    <h2 id="datos-usuario-titulo">Mis datos</h2>
+    <dl>
+        <dt>Nombre y apellido</dt>
+        <dd>{% firstof user.empleado user.get_full_name user.username %}</dd>
+        <dt>DNI</dt>
+        <dd>{{ user.empleado.dni|default:"—" }}</dd>
+        <dt>Teléfono</dt>
+        <dd>{{ user.empleado.telefono|default:"—" }}</dd>
+        <dt>Email</dt>
+        <dd>{{ user.email|default:"—" }}</dd>
+        {% if user.empleado.direccion %}
+        <dt>Dirección</dt>
+        <dd>{{ user.empleado.direccion }}</dd>
+        {% endif %}
+    </dl>
+    <div class="acciones">
+        <button type="button" popovertarget="datos-usuario" popovertargetaction="hide">Cerrar</button>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const panel = document.getElementById("datos-usuario");
+        const boton = document.querySelector(".boton-usuario");
+        // Ubica el panel debajo del ícono, sin que se salga de la pantalla.
+        function ubicar() {
+            const icono = boton.getBoundingClientRect();
+            const ancho = document.documentElement.clientWidth;
+            const anchoPanel = Math.min(360, ancho - 40); // igual que en el CSS
+            panel.style.top = (icono.bottom + window.scrollY + 10) + "px";
+            panel.style.left = (Math.max(20, Math.min(icono.left, ancho - anchoPanel - 20)) + window.scrollX) + "px";
+        }
+        panel.addEventListener("beforetoggle", function (evento) {
+            if (evento.newState === "open") ubicar();
+        });
+        window.addEventListener("resize", ubicar);
+    })();
+</script>

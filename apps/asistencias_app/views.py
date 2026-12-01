@@ -34,6 +34,8 @@ class AsistenciaListView(TablaAdminMixin):
     descripcion = "Registrá el ingreso y la salida del equipo."
     columnas = ("Empleado", "Ingreso", "Salida", "Comisión diaria", "Detalle", "Estado")
     lista_url = reverse_lazy("asistencias:lista")
+    editar_texto = "Editar detalle"
+    editar_icono = "componentes/iconos/observacion.svg"
     busqueda = ("empleado__nombre", "empleado__apellido")
     ordenes = (
         ("-fecha", "Fecha (más reciente)", ("-fecha_hora_ingreso",)),
@@ -52,7 +54,7 @@ class AsistenciaListView(TablaAdminMixin):
             "opciones": [("encurso", "En curso", True), ("cerrada", "Cerrada", False)],
         },
         {
-            "param": "registro", "etiqueta": "Registro", "campo": "activo",
+            "param": "registro", "etiqueta": "Estado", "campo": "activo",
             "opciones": [("activa", "Activa", True), ("inhabilitada", "Inhabilitada", False)],
         },
     )
@@ -114,7 +116,6 @@ class MisAsistenciasListView(EmpleadoSoloLecturaMixin, ListadoMixin, ListView):
     template_name = "componentes/crud_lista.html"
     paginate_by = 20
     columnas = ("Ingreso", "Salida", "Comisión diaria", "Detalle", "Estado")
-    busqueda = ("detalle",)
     ordenes = (
         ("-fecha", "Fecha (más reciente)", ("-fecha_hora_ingreso",)),
         ("fecha", "Fecha (más antigua)", ("fecha_hora_ingreso",)),
@@ -124,7 +125,7 @@ class MisAsistenciasListView(EmpleadoSoloLecturaMixin, ListadoMixin, ListView):
     campo_fecha = "fecha_hora_ingreso"
     filtros = (
         {
-            "param": "registro", "etiqueta": "Registro", "campo": "activo",
+            "param": "registro", "etiqueta": "Estado", "campo": "activo",
             "opciones": [("activa", "Activa", True), ("inhabilitada", "Inhabilitada", False)],
         },
     )
