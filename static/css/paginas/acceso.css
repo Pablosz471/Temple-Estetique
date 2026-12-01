@@ -31,6 +31,21 @@
   width:180px;
   height:180px;
   object-fit:contain;
+  /* Se agranda y achica levemente. */
+  animation:latido-logo 5s ease-in-out infinite;
+}
+@keyframes latido-logo {
+  0%,100% {
+    scale:1;
+  }
+  50% {
+    scale:1.05;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .logo-acceso {
+    animation:none;
+  }
 }
 .tarjeta-acceso {
   padding:34px;
