@@ -12,7 +12,7 @@
 <div class="aviso error" role="alert">El último backup tiene más de 24 horas. Generá uno ahora y avisá al responsable técnico si esto se repite.</div>
 {% endif %}
 {% if ultima and conviene_descargar %}
-<div class="aviso" role="status">Hace {{ dias_sin_descargar }} días o más que no se descarga una copia. Descargá el último backup y guardalo fuera de esta computadora.</div>
+<div class="aviso error" role="status">Hace {{ dias_sin_descargar }} días o más que no se descarga una copia. Descargá el último backup y guardalo fuera de esta computadora.</div>
 {% endif %}
 
 <section class="panel caja">
