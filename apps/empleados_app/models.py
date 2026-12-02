@@ -27,6 +27,14 @@ class Rol(models.Model):
 
 class Empleado(models.Model):
 
+    ESPECIALIDADES = [
+        ("Manicurista", "Manicurista"),
+        ("Peluquería", "Peluquería"),
+        ("Masajista", "Masajista"),
+        ("Cosmetología", "Cosmetología"),
+        ("Lashista", "Lashista"),
+    ]
+
     activo = models.BooleanField(default=True)
 
     usuario = models.OneToOneField(
@@ -64,7 +72,10 @@ class Empleado(models.Model):
     )
     direccion = models.CharField(max_length=100, blank=True)
     foto_empleado = models.CharField(max_length=100, blank=True)
-    especialidad = models.CharField(max_length=100, blank=True)
+    especialidad = models.CharField(
+        max_length=100, blank=True, choices=ESPECIALIDADES
+    )
+
     class Meta:
         db_table = "empleados"
         ordering = ["apellido", "nombre"]

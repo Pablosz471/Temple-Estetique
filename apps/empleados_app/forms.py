@@ -14,7 +14,7 @@ class EmpleadoBaseForm(forms.ModelForm):
 
     class Meta:
         model = Empleado
-        fields = ("nombre", "apellido", "dni", "telefono", "rol", "direccion")
+        fields = ("nombre", "apellido", "dni", "telefono", "rol", "especialidad", "direccion")
         labels = {"dni": "DNI", "telefono": "Teléfono", "direccion": "Dirección"}
         widgets = {"direccion": forms.Textarea(attrs={"rows": 2})}
 
@@ -55,7 +55,7 @@ class EmpleadoCrearForm(EmpleadoBaseForm):
 
     field_order = [
         "username", "nombre", "apellido", "dni", "telefono",
-        "email", "rol", "direccion", "password1", "password2",
+        "email", "rol", "especialidad", "direccion", "password1", "password2",
     ]
 
     def clean_username(self):
@@ -120,7 +120,7 @@ class RestablecerPasswordForm(forms.Form):
 class EmpleadoEditarForm(EmpleadoBaseForm):
     email = forms.EmailField(label="Correo electrónico")
 
-    field_order = ["nombre", "apellido", "dni", "telefono", "email", "rol", "direccion"]
+    field_order = ["nombre", "apellido", "dni", "telefono", "email", "rol", "especialidad", "direccion"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

@@ -35,7 +35,7 @@ class EmpleadoListView(TablaAdminMixin):
     model = Empleado
     titulo = "Empleados"
     descripcion = "Administrá los perfiles, roles y estado del equipo."
-    columnas = ("Empleado", "Usuario", "DNI", "Rol", "Estado")
+    columnas = ("Empleado", "Usuario", "DNI", "Rol", "Especialidad", "Estado")
     busqueda = ("nombre", "apellido", "dni", "usuario__username", "rol__nombre_rol")
     ordenes = (
         ("nombre", "Nombre (A-Z)", ("apellido", "nombre")),
@@ -59,7 +59,7 @@ class EmpleadoListView(TablaAdminMixin):
         return super().get_queryset().select_related("rol", "usuario")
 
     def valores(self, obj):
-        return (str(obj), obj.usuario.username, obj.dni, obj.rol.nombre_rol, Estado(obj.activo, "Activo", "Inactivo"))
+        return (str(obj), obj.usuario.username, obj.dni, obj.rol.nombre_rol, obj.especialidad or "—", Estado(obj.activo, "Activo", "Inactivo"))
 
 
     def editar_url(self, obj): return self._url_permitida("empleados:empleado_editar", obj)

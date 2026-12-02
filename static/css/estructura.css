@@ -10,9 +10,10 @@
   border-bottom:1px solid var(--borde);
 }
 .cabecera .secundario {
-  background:transparent;
+  background:var(--tarjeta);
   color:var(--texto);
   border-color:var(--marca);
+  box-shadow:0 2px 8px #6D512A26;
 }
 .cabecera .secundario:hover {
   background:var(--texto);
